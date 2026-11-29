@@ -1,0 +1,193 @@
+title: tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos
+subtitle: A staggering week of automated factory PRs, a new release of the AI-powered repo management tool, and security
+  hardening across the entire bitflyer and circleci toolchain.
+overview: >
+  This was one of those weeks where the sheer scale of activity is almost hard to believe. 4,878 commits landed across
+  more than a dozen repositories, with 796 PRs merged and 1,000 opened. The daily rhythm tells its own story: Monday
+  opened strong at 1,095 commits, dipped mid-week, then absolutely exploded on Saturday with 2,236 — nearly half the
+  week's total in a single day. The factory automation pipeline was clearly running hot.
+
+
+  The most narratively interesting thread was tolva-dev/tolva, which shipped v0.0.2 and racked up 122 PRs this week
+  alone. The release brought Cargo.lock and yarn berry lockfile duplicate detection, CodeRabbit resolved-thread
+  skipping, and the @tolva/plugin contract as a published package. Reading through the commit log is like watching a
+  product take shape in fast-forward: from `stage:learn` and `improve.ignore` to a full daemon with health endpoints, a
+  systemd unit, and a run log page. It's a repo that went from design docs to a working automated review and improvement
+  system in what looks like a very compressed timeline.
+
+
+  The bitflyer ecosystem (cycle-flyer, bitflyer-cli, DroidFlyer, bitflyer the Ruby gem) dominated raw PR volume and
+  showed a consistent pattern: security hardening and robustness fixes. ASAR integrity validation, Electron fuse
+  disabling, HTTPS enforcement for webhooks, response header size limits, OCO counter-trade blocking, and token
+  encryption at rest in Norimaki all landed this week. The circleci-cli similarly got bounded artifact download
+  concurrency, new `env` and `approve` commands, and a major refactor splitting BuildWatcher concerns. It was a week
+  defined by both building new things and making existing things significantly harder to break.
+summaries:
+  - type: deep-dive
+    heading: "tolva reaches v0.0.2: an AI repo manager taking shape"
+    body: "tolva-dev/tolva is the most technically fascinating story this week. The v0.0.2 release landed features like
+      duplicate lockfile version detection across Cargo.lock and yarn berry, a `tolva:hold` issue gate that stops writes
+      while a hold is open, and base-branch-aware PR policy judgments. The commit history reads like a full product
+      roadmap being executed: `stage:improve` hands agent-fixable rules to an LLM agent, `stage:revise` repairs
+      conflicting dependency updates, and `operate:daemon` runs reviews and landing continuously. Publishing the plugin
+      contract as `@tolva/plugin` this week signals it's ready for external extension."
+    chips:
+      - label: repo
+        value: tolva-dev/tolva
+        color: default
+      - label: PRs this week
+        value: "122"
+        color: default
+      - label: release
+        value: v0.0.2
+        color: green
+      - label: key feat
+        value: tolva:hold gate
+        color: default
+  - type: security-hardening
+    heading: Security sprint across bitflyer and circleci stacks
+    body: "A clear theme emerged across the bitflyer and circleci repos this week: making things harder to exploit or
+      corrupt. In cycle-flyer, ASAR integrity validation now runs before loading Electron app code, and dangerous
+      Electron fuses are disabled in packaged builds. bitflyer-cli enforced HTTPS-only webhook delivery, added
+      file-based webhook credential loading to avoid shell exposure, and blocked counter trades when OCO exits could
+      reopen exposure. Norimaki encrypted the CircleCI API token at rest using Android Keystore and blocked plaintext
+      token writes on Keystore failure. The circleci Ruby gem got webhook signature verification. This wasn't one big
+      security audit — it was dozens of targeted fixes landing in parallel."
+    chips:
+      - label: ASAR integrity
+        value: cycle-flyer
+        color: default
+      - label: token encryption
+        value: Norimaki
+        color: default
+      - label: webhook HTTPS
+        value: bitflyer-cli
+        color: default
+      - label: sig verification
+        value: circleci gem
+        color: default
+  - type: activity-pattern
+    heading: "Saturday explosion: 2,236 commits in a single day"
+    body: The daily commit distribution this week was anything but flat. Monday (1,095) and Friday (1,174) were already
+      strong, but Saturday (Nov 29) hit 2,236 — more than the combined total of Tuesday through Thursday. This kind of
+      burst pattern is characteristic of automated factory pipelines catching up after a queue buildup, with
+      revise-pull-request and implement branches rebasing and merging en masse. The mid-week dip (333 on Wednesday)
+      suggests a natural pause or deliberate throttling before the weekend surge.
+    chips:
+      - label: peak
+        value: Sat 2,236
+        color: green
+      - label: trough
+        value: Wed 333
+        color: default
+      - label: total
+        value: 4,878 commits
+        color: default
+  - type: repo-summary
+    heading: Eight repos over 70 PRs each — factory automation at scale
+    body: The top eight repositories each cleared 70 PRs this week, with tolva-dev/tolva leading at 122 and
+      bitflyer-tools/cycle-flyer close behind at 85. The factory branch naming convention (`factory/implement-*`,
+      `factory/revise-pull-request-*`, `factory/improve-tests-*`) is visible across every repo, suggesting a unified
+      automated pipeline generating, revising, and merging changes. The lines added vs. removed ratio (+114,576 vs.
+      -22,707) skews heavily toward net new code, consistent with feature development rather than a cleanup sprint.
+    chips:
+      - label: tolva-dev/tolva
+        value: 122 PRs
+        color: default
+      - label: cycle-flyer
+        value: 85 PRs
+        color: default
+      - label: net lines
+        value: +91,869
+        color: green
+      - label: repos active
+        value: 20+
+        color: default
+  - type: commit-summary
+    heading: Fix commits dominate, but features and perf sneak through
+    body: "Scanning the commit messages across repos, `fix:` prefixes dominate — but the interesting substance is in the
+      specifics. Performance wins like 'reuse sorted order book depth for unchanged sides' (bitflyer gem), 'parallelize
+      image decoding with rayon' (tapline), and 'index open notifications before processing the batch'
+      (oss-issue-opener) show real optimization work happening alongside correctness fixes. Feature commits like 'add
+      RANDOM/MIRROR play modifiers for key-lane shuffling' in tapline and 'add env command to manage CircleCI project
+      environment variables' in circleci-cli stand out as genuinely user-facing additions. The steam.unhappychoice.com
+      personal site also got a busy week: view transitions, a today's-pick roulette flow, multi-status filtering, and a
+      full backlog page all landed."
+    chips:
+      - label: dominant prefix
+        value: "fix:"
+        color: default
+      - label: notable perf
+        value: rayon BGA decode
+        color: default
+      - label: notable feat
+        value: RANDOM/MIRROR BMS
+        color: default
+  - type: contribution-summary
+    heading: kotlinz and deariary get some love too
+    body: Outside the main cluster of personal and tool repos, two smaller contributions landed. kotlinz/kotlinz got a CI
+      fix to trigger Dokka docs generation on the right inputs, plus a clarification of the MonadPlus right-zero
+      equivalence for parsers — a niche but precise piece of Kotlin FP documentation. The
+      deariary/github-weekly-reporter repo (the very tool producing this report) merged two Dependabot npm bumps,
+      keeping its own dependencies current.
+    chips:
+      - label: kotlinz/kotlinz
+        value: 2 PRs
+        color: default
+      - label: deariary/github-weekly-reporter
+        value: 2 PRs
+        color: default
+highlights:
+  - type: release
+    title: v0.0.2
+    repo: tolva-dev/tolva
+    meta: released Nov 2026
+    body: The second release of tolva ships Cargo.lock and yarn berry duplicate detection, CodeRabbit resolved-thread
+      skipping, and the @tolva/plugin contract as a published npm package — marking the tool as ready for external
+      extension.
+  - type: pr
+    title: "fix(socket): retry private-channel authentication after a transient failure"
+    repo: bitflyer-tools/cycle-flyer
+    meta: merged · +166 -15 · 3 files
+    body: "A subtle but high-priority fix: the private channel authentication had no retry or deadline, meaning a single
+      dropped acknowledgement would silently leave the channel unauthenticated. This adds retry logic with proper
+      transient-error handling."
+    url: https://github.com/bitflyer-tools/cycle-flyer/pull/1257
+  - type: pr
+    title: "fix: block counter trades when OCO exits can reopen exposure"
+    repo: bitflyer-tools/bitflyer-cli
+    meta: open · +110 -27 · 3 files
+    body: Before submitting a market offset, this PR now looks up both legs of active OCO parent orders and aborts if either
+      leg matches — preventing a class of exposure-reopening bugs that could be costly in live trading.
+    url: https://github.com/bitflyer-tools/bitflyer-cli/pull/581
+  - type: pr
+    title: "fix: bound artifact download time by default"
+    repo: circleci-tools/CircleCI
+    meta: open · +127 -10 · 5 files
+    body: Sets a five-minute OkHttp call timeout for artifact downloads covering redirects and response body reads, with
+      cancellation on expiry — closing a gap where stalled downloads could block indefinitely.
+    url: https://github.com/circleci-tools/CircleCI/pull/595
+  - type: pr
+    title: "fix: cap URL image download responses"
+    repo: unhappychoice/terminal_image
+    meta: open · +234 -9 · 4 files
+    body: Streams HTTP/HTTPS response bodies into a tempfile with a shared 10 MiB limit, rejecting oversized Content-Length
+      values before reading — a meaningful decompression-bomb and memory exhaustion defense.
+    url: https://github.com/unhappychoice/terminal_image/pull/641
+ticker:
+  - label: UNPRECEDENTED
+    text: "@unhappychoice merges 796 PRs in 7 days. Keyboard reportedly smoking."
+  - label: SATURDAY SURGE
+    text: "@unhappychoice drops 2,236 commits on a Saturday. Family reportedly concerned."
+  - label: BREAKING
+    text: "@unhappychoice ships tolva v0.0.2: AI now reviews, lands, and improves your PRs for you"
+  - label: SECURITY ALERT
+    text: "@unhappychoice encrypts tokens, validates ASAR, enforces HTTPS. Hackers devastated."
+  - label: MARKET WATCH
+    text: "@unhappychoice blocks counter trades mid-OCO. Positions reportedly safe. Barely."
+  - label: SOURCES SAY
+    text: "@unhappychoice opened 1,000 PRs this week. Sources say the number is real and terrifying."
+  - label: JUST IN
+    text: "@unhappychoice adds RANDOM/MIRROR key-lane shuffling to tapline. BMS players rejoice."
+  - label: NO SURVIVORS
+    text: "@unhappychoice caps image downloads at 10 MiB. Decompression bombs neutralized."
