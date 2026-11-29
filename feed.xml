@@ -14,6 +14,24 @@
       <height>630</height>
     </image>
     <item>
+      <title>tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos</title>
+      <link>https://unhappychoice.github.io/weekly-report/2026/W48/</link>
+      <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W48/</guid>
+      <description>A staggering week of automated factory PRs, a new release of the AI-powered repo management tool, and security hardening across the entire bitflyer and circleci toolchain.
+
+This was one of those weeks where the sheer scale of activity is almost hard to believe. 4,878 commits landed across more than a dozen repositories, with 796 PRs merged and 1,000 opened. The daily rhythm tells its own story: Monday opened strong at 1,095 commits, dipped mid-week, then absolutely exploded on Saturday with 2,236 — nearly half the week&apos;s total in a single day. The factory automation pipeline was clearly running hot.
+
+The most narratively interesting thread was tolva-dev/tolva, which shipped v0.0.2 and racked up 122 PRs this week alone. The release brought Cargo.lock and yarn berry lockfile duplicate detection, CodeRabbit resolved-thread skipping, and the @tolva/plugin contract as a published package. Reading through the commit log is like watching a product take shape in fast-forward: from `stage:learn` and `improve.ignore` to a full daemon with health endpoints, a systemd unit, and a run log page. It&apos;s a repo that went from design docs to a working automated review and improvement system in what looks like a very compressed timeline.
+
+The bitflyer ecosystem (cycle-flyer, bitflyer-cli, DroidFlyer, bitflyer the Ruby gem) dominated raw PR volume and showed a consistent pattern: security hardening and robustness fixes. ASAR integrity validation, Electron fuse disabling, HTTPS enforcement for webhooks, response header size limits, OCO counter-trade blocking, and token encryption at rest in Norimaki all landed this week. The circleci-cli similarly got bounded artifact download concurrency, new `env` and `approve` commands, and a major refactor splitting BuildWatcher concerns. It was a week defined by both building new things and making existing things significantly harder to break.
+
+
+Commits: 4878, PRs: 1000, Reviews: 59</description>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 GMT</pubDate>
+      <enclosure url="https://unhappychoice.github.io/weekly-report/2026/W48/og.png" type="image/png" length="0" />
+      <media:content url="https://unhappychoice.github.io/weekly-report/2026/W48/og.png" medium="image" type="image/png" width="1200" height="630" />
+    </item>
+    <item>
       <title>3,801 commits across 8 ecosystems in a single week</title>
       <link>https://unhappychoice.github.io/weekly-report/2026/W47/</link>
       <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W47/</guid>

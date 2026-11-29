@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos - 2026-11-23 - 2026-11-29</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A staggering week of automated factory PRs, a new release of the AI-powered repo management tool, and security hardening across the entire bitflyer and circleci toolchain." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta property="og:title" content="tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos" />
+  <meta property="og:description" content="A staggering week of automated factory PRs, a new release of the AI-powered repo management tool, and security hardening across the entire bitflyer and circleci toolchain." />
+  <meta property="og:image" content="https://unhappychoice.github.io/weekly-report/2026/W48/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://unhappychoice.github.io/weekly-report/2026/W48/" />
+  <meta property="og:site_name" content="unhappychoice Weekly Reports" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos" />
+  <meta name="twitter:description" content="A staggering week of automated factory PRs, a new release of the AI-powered repo management tool, and security hardening across the entire bitflyer and circleci toolchain." />
+  <meta name="twitter:image" content="https://unhappychoice.github.io/weekly-report/2026/W48/og.png" />
+  <meta name="author" content="unhappychoice" />
+  <meta name="theme-color" content="#050505" />
+  <meta property="article:published_time" content="2026-11-29" />
+  <meta property="article:author" content="https://github.com/unhappychoice" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/5608948?u&#x3D;6ca2fca8320cb6be5b802f6c5a6359933754ab2e&amp;v&#x3D;4" />
+  <link rel="canonical" href="https://unhappychoice.github.io/weekly-report/2026/W48/" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://unhappychoice.github.io/weekly-report/feed.xml" />
+  <meta name="view-transition" content="same-origin" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos",
+    "description": "A staggering week of automated factory PRs, a new release of the AI-powered repo management tool, and security hardening across the entire bitflyer and circleci toolchain.",
+    "author": {
+      "@type": "Person",
+      "name": "unhappychoice",
+      "url": "https://github.com/unhappychoice"
+    },
+    "image": "https://unhappychoice.github.io/weekly-report/2026/W48/og.png",
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://unhappychoice.github.io/weekly-report/" },
+      { "@type": "ListItem", "position": 2, "name": "2026-11-23 - 2026-11-29", "item": "https://unhappychoice.github.io/weekly-report/2026/W48/" }
+    ]
+  }
+  </script>
+  <style>
+    
+  :root { 
+    --b-bg: #050505;
+    --b-bg-hero: #0a0a0a;
+    --b-text: #e0e0e0;
+    --b-text-secondary: rgba(255,255,255,0.65);
+    --b-text-tertiary: rgba(255,255,255,0.3);
+    --b-heading: #ffffff;
+    --b-border: rgba(255,255,255,0.08);
+    --b-border-subtle: rgba(255,255,255,0.04);
+    --b-accent: #39d353;
+    --b-card-bg: rgba(255,255,255,0.02);
+    --b-chip-bg: rgba(255,255,255,0.04);
+    --b-chip-border: rgba(255,255,255,0.08);
+    --b-green: #3fb950;
+    --b-red: #f85149;
+    --b-badge-pr: #8957e5;
+    --b-badge-release: #238636;
+    --b-badge-issue: #d29922;
+    --b-badge-discussion: #58a6ff;
+    --b-heatmap-0: rgba(255,255,255,0.03);
+    --b-heatmap-1: #0e4429;
+    --b-heatmap-2: #006d32;
+    --b-heatmap-3: #26a641;
+    --b-heatmap-4: #39d353;
+    --b-heatmap-4-text: #000;
+    --b-nav-bg: rgba(5,5,5,0.8);
+    --b-nav-title: rgba(255,255,255,0.4);
+    --b-sep: rgba(255,255,255,0.15);
+    --b-hero-sub: rgba(255,255,255,0.5);
+    --b-footer-text: rgba(255,255,255,0.3);
+    --b-footer-link: rgba(255,255,255,0.5);
+    --b-grain-opacity: 0.03;
+ }
+  @media (prefers-color-scheme: light) { :root { 
+    --b-bg: #fafafa;
+    --b-bg-hero: #f0f0f0;
+    --b-text: #1a1a1a;
+    --b-text-secondary: rgba(0,0,0,0.6);
+    --b-text-tertiary: rgba(0,0,0,0.35);
+    --b-heading: #000000;
+    --b-border: rgba(0,0,0,0.1);
+    --b-border-subtle: rgba(0,0,0,0.05);
+    --b-accent: #1a7f37;
+    --b-card-bg: rgba(0,0,0,0.02);
+    --b-chip-bg: rgba(0,0,0,0.04);
+    --b-chip-border: rgba(0,0,0,0.1);
+    --b-green: #1a7f37;
+    --b-red: #cf222e;
+    --b-badge-pr: #8250df;
+    --b-badge-release: #1a7f37;
+    --b-badge-issue: #9a6700;
+    --b-badge-discussion: #0969da;
+    --b-heatmap-0: rgba(0,0,0,0.04);
+    --b-heatmap-1: #d0e8d0;
+    --b-heatmap-2: #a0d0a0;
+    --b-heatmap-3: #60b060;
+    --b-heatmap-4: #1a7f37;
+    --b-heatmap-4-text: #fff;
+    --b-nav-bg: rgba(250,250,250,0.85);
+    --b-nav-title: rgba(0,0,0,0.45);
+    --b-sep: rgba(0,0,0,0.15);
+    --b-hero-sub: rgba(0,0,0,0.45);
+    --b-footer-text: rgba(0,0,0,0.35);
+    --b-footer-link: rgba(0,0,0,0.5);
+    --b-grain-opacity: 0.02;
+ } }
+  html[data-theme="dark"] { 
+    --b-bg: #050505;
+    --b-bg-hero: #0a0a0a;
+    --b-text: #e0e0e0;
+    --b-text-secondary: rgba(255,255,255,0.65);
+    --b-text-tertiary: rgba(255,255,255,0.3);
+    --b-heading: #ffffff;
+    --b-border: rgba(255,255,255,0.08);
+    --b-border-subtle: rgba(255,255,255,0.04);
+    --b-accent: #39d353;
+    --b-card-bg: rgba(255,255,255,0.02);
+    --b-chip-bg: rgba(255,255,255,0.04);
+    --b-chip-border: rgba(255,255,255,0.08);
+    --b-green: #3fb950;
+    --b-red: #f85149;
+    --b-badge-pr: #8957e5;
+    --b-badge-release: #238636;
+    --b-badge-issue: #d29922;
+    --b-badge-discussion: #58a6ff;
+    --b-heatmap-0: rgba(255,255,255,0.03);
+    --b-heatmap-1: #0e4429;
+    --b-heatmap-2: #006d32;
+    --b-heatmap-3: #26a641;
+    --b-heatmap-4: #39d353;
+    --b-heatmap-4-text: #000;
+    --b-nav-bg: rgba(5,5,5,0.8);
+    --b-nav-title: rgba(255,255,255,0.4);
+    --b-sep: rgba(255,255,255,0.15);
+    --b-hero-sub: rgba(255,255,255,0.5);
+    --b-footer-text: rgba(255,255,255,0.3);
+    --b-footer-link: rgba(255,255,255,0.5);
+    --b-grain-opacity: 0.03;
+ }
+  html[data-theme="light"] { 
+    --b-bg: #fafafa;
+    --b-bg-hero: #f0f0f0;
+    --b-text: #1a1a1a;
+    --b-text-secondary: rgba(0,0,0,0.6);
+    --b-text-tertiary: rgba(0,0,0,0.35);
+    --b-heading: #000000;
+    --b-border: rgba(0,0,0,0.1);
+    --b-border-subtle: rgba(0,0,0,0.05);
+    --b-accent: #1a7f37;
+    --b-card-bg: rgba(0,0,0,0.02);
+    --b-chip-bg: rgba(0,0,0,0.04);
+    --b-chip-border: rgba(0,0,0,0.1);
+    --b-green: #1a7f37;
+    --b-red: #cf222e;
+    --b-badge-pr: #8250df;
+    --b-badge-release: #1a7f37;
+    --b-badge-issue: #9a6700;
+    --b-badge-discussion: #0969da;
+    --b-heatmap-0: rgba(0,0,0,0.04);
+    --b-heatmap-1: #d0e8d0;
+    --b-heatmap-2: #a0d0a0;
+    --b-heatmap-3: #60b060;
+    --b-heatmap-4: #1a7f37;
+    --b-heatmap-4-text: #fff;
+    --b-nav-bg: rgba(250,250,250,0.85);
+    --b-nav-title: rgba(0,0,0,0.45);
+    --b-sep: rgba(0,0,0,0.15);
+    --b-hero-sub: rgba(0,0,0,0.45);
+    --b-footer-text: rgba(0,0,0,0.35);
+    --b-footer-link: rgba(0,0,0,0.5);
+    --b-grain-opacity: 0.02;
+ }
+
+    
+  .theme-toggle-row {
+    margin-bottom: 1rem;
+  }
+  .theme-toggle {
+    background: none; border: none;
+    color: var(--b-text-tertiary); cursor: pointer;
+    font-size: 0.8125rem; line-height: 1;
+    padding: 0; opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+  .theme-toggle:hover { opacity: 1; }
+
+
+    @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* GRAIN */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: var(--b-grain-opacity);
+    }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      padding: 0.5rem 1rem; background: var(--b-accent); color: var(--b-bg);
+      border-radius: 0 0 6px 6px; z-index: 200; font-size: 0.875rem; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+    :focus-visible { outline: 2px solid var(--b-accent); outline-offset: 2px; }
+
+    body {
+      font-family: 'Schibsted Grotesk', sans-serif;
+      background: var(--b-bg);
+      color: var(--b-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    code {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.875em;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      background: var(--b-chip-bg);
+      border: 1px solid var(--b-chip-border);
+    }
+
+    /* ===== NAV (matches index 960px) ===== */
+    nav[aria-label="Site navigation"] {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--b-nav-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--b-border);
+    }
+    .nav-inner {
+      max-width: 960px; margin: 0 auto;
+      padding: 0.75rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      min-height: 56px;
+    }
+    nav a { color: var(--b-text); text-decoration: none; }
+    .nav-site-title {
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--b-nav-title);
+      white-space: nowrap;
+    }
+    .nav-back {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      color: var(--b-text-tertiary);
+      padding: 0.375rem 0.75rem; border-radius: 6px;
+      border: 1px solid var(--b-chip-border); transition: all 0.2s;
+    }
+    .nav-back:hover { color: var(--b-text); border-color: var(--b-accent); }
+
+    /* ===== REPORT HERO ===== */
+    .report-hero {
+      position: relative;
+      background: var(--b-bg-hero);
+      padding: 8rem 3rem 4rem;
+      margin-bottom: 4rem;
+      overflow: hidden;
+    }
+    .report-hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 900px; height: 400px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, var(--b-accent) / 0.06, transparent 70%);
+      pointer-events: none;
+    }
+    .report-hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .report-hero .header-meta {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.8125rem; color: var(--b-text-tertiary);
+    }
+    .report-hero .header-sep { color: var(--b-sep); }
+    .report-hero .header-date {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .report-hero .header-author {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--b-text-secondary);
+      font-weight: 500; transition: color 0.3s;
+    }
+    .report-hero .header-author:hover { color: var(--b-accent); }
+    .report-hero .header-author img {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--b-accent) 25%, transparent);
+    }
+    .report-hero .header-title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      color: var(--b-heading);
+      margin-bottom: 1.25rem;
+      max-width: 80%;
+    }
+    .report-hero .header-sub {
+      font-size: 1.25rem;
+      color: var(--b-hero-sub);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    /* ===== CONTENT ===== */
+    .page {
+      max-width: 960px; margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    /* OVERVIEW */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .overview {
+      padding: 0 0 2rem;
+      margin-bottom: 4rem;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fade-up 0.5s ease both;
+    }
+    .overview p {
+      font-size: 1.0625rem; color: var(--b-text-secondary);
+      line-height: 1.9; margin-bottom: 1.25rem;
+    }
+    .overview p:last-child { margin-bottom: 0; }
+    .overview strong { color: var(--b-text); font-weight: 500; }
+
+    /* SECTION GROUP */
+    .section-group { margin-bottom: 5rem; }
+    .section-group-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-group-title {
+      font-size: clamp(3rem, 8vw, 5rem); font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+    .section-group-line { flex: 1; height: 1px; background: var(--b-border); }
+    .section-group-count {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      color: var(--b-text-tertiary); letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* SUMMARY CARDS - alternating wide offset */
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-summary:nth-child(2) { animation-delay: 0.05s; }
+    .section-summary:nth-child(3) { animation-delay: 0.1s; }
+    .section-summary:nth-child(4) { animation-delay: 0.15s; }
+    .section-summary:nth-child(5) { animation-delay: 0.2s; }
+    .section-summary:nth-child(6) { animation-delay: 0.25s; }
+    .section-summary {
+      margin-bottom: 2.5rem;
+      padding: 2rem 0 2rem 2.5rem;
+      border: none;
+      border-left: 2px solid var(--b-chip-border);
+      background: none;
+      max-width: 600px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: card-enter 0.4s ease both;
+      position: relative;
+    }
+    .section-summary:hover {
+      border-left-color: var(--b-accent);
+    }
+    .section-summary:first-child {
+      max-width: 700px;
+      padding: 2.5rem 0 2.5rem 3rem;
+      border-left-width: 3px;
+      border-left-color: color-mix(in srgb, var(--b-accent) 25%, transparent);
+    }
+    .section-summary:nth-child(even):not(:first-child) {
+      margin-left: auto;
+    }
+    .section-summary:nth-child(odd):not(:first-child) {
+      margin-right: auto;
+    }
+    .section-summary:hover {
+      transform: translateX(4px);
+    }
+    .section-summary .section-heading {
+      font-size: 2rem; font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-left: -5rem;
+      margin-bottom: 1rem;
+      color: var(--b-heading);
+    }
+    .section-summary:first-child .section-heading {
+      margin-left: -6rem;
+      font-size: 2.75rem;
+    }
+    .section-summary .section-type {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--b-accent); margin-bottom: 0.75rem;
+    }
+    .section-summary .section-body {
+      font-size: 1rem; color: var(--b-text-secondary); line-height: 1.85;
+    }
+
+    /* DATA CHIPS */
+    .data-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .chip {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      padding: 0.3rem 0.65rem; border-radius: 6px;
+      background: var(--b-chip-bg); border: 1px solid var(--b-chip-border);
+      color: var(--b-text-secondary);
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      transition: all 0.2s ease;
+    }
+    .chip:hover { border-color: color-mix(in srgb, var(--b-accent) 40%, transparent); }
+    .chip-green { color: var(--b-green); font-weight: 600; }
+    .chip-red { color: var(--b-red); font-weight: 600; }
+    .chip-default { font-weight: 600; }
+
+    /* HIGHLIGHT GRID */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* HIGHLIGHT CARD */
+    .highlight-card {
+      background: var(--b-card-bg);
+      border: 1px solid var(--b-chip-border);
+      border-radius: 12px;
+      padding: 2rem;
+      animation: card-enter 0.4s ease both;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .highlight-card:nth-child(2) { animation-delay: 0.05s; }
+    .highlight-card:nth-child(3) { animation-delay: 0.1s; }
+    .highlight-card:nth-child(4) { animation-delay: 0.15s; }
+    .highlight-card:nth-child(5) { animation-delay: 0.2s; }
+    .highlight-card:hover {
+      border-color: color-mix(in srgb, var(--b-badge-pr) 30%, transparent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px color-mix(in srgb, var(--b-badge-pr) 8%, transparent), 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .highlight-badge {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      display: inline-block; padding: 0.2rem 0.5rem;
+      border-radius: 4px; margin-bottom: 0.75rem; color: #fff;
+    }
+    .highlight-pr { background: var(--b-badge-pr); }
+    .highlight-release { background: var(--b-badge-release); }
+    .highlight-issue { background: var(--b-badge-issue); color: #000; }
+    .highlight-discussion { background: var(--b-badge-discussion); color: #000; }
+    .highlight-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.375rem; letter-spacing: -0.01em; }
+    .highlight-meta {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      color: var(--b-text-tertiary); margin-bottom: 0.75rem; letter-spacing: 0.02em;
+    }
+    .highlight-title a { color: var(--b-text); text-decoration: none; transition: color 0.2s; }
+    .highlight-title a:hover { color: var(--b-accent); }
+    .highlight-body { font-size: 0.9375rem; color: var(--b-text-secondary); line-height: 1.75; }
+
+    /* MINI HEATMAP */
+    .mini-heatmap { display: flex; gap: 4px; margin-top: 1.25rem; }
+    .mh-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .mh-block {
+      width: 44px; height: 44px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace; font-size: 0.8125rem; font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mh-block:hover { transform: scale(1.15); }
+    .mh-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--b-text-tertiary); }
+    .mh-level-0 { background: var(--b-heatmap-0); color: var(--b-text-tertiary); }
+    .mh-level-1 { background: var(--b-heatmap-1); }
+    .mh-level-2 { background: var(--b-heatmap-2); }
+    .mh-level-3 { background: var(--b-heatmap-3); }
+    .mh-level-4 { background: var(--b-heatmap-4); color: var(--b-heatmap-4-text); }
+
+    /* DIFF BAR */
+    .diff-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+    .diff-add { background: var(--b-green); height: 100%; }
+    .diff-del { background: var(--b-red); height: 100%; }
+    .diff-labels { display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 0.6875rem; }
+    .diff-label-add { color: var(--b-green); }
+    .diff-label-del { color: var(--b-red); }
+
+    /* REPO BARS */
+    .repo-bars { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .repo-bar-item { font-size: 0.75rem; }
+    .repo-bar-header { display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+    .repo-bar-label { font-family: 'Space Mono', monospace; color: var(--b-text-secondary); font-size: 0.6875rem; }
+    .repo-bar-track { width: 100%; height: 4px; border-radius: 2px; background: var(--b-chip-bg); overflow: hidden; }
+    .repo-bar-fill { height: 100%; border-radius: 2px; background: var(--b-accent); transition: width 0.5s ease; }
+    .repo-bar-value { font-family: 'Space Mono', monospace; color: var(--b-text-tertiary); font-size: 0.6875rem; }
+
+    /* SHARE BAR */
+    .share-bar { max-width: 960px; margin: 3rem auto 0; padding: 2rem 3rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+    .share-label { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--b-text-tertiary); text-transform: uppercase; letter-spacing: 0.2em; }
+    .share-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 6px;
+      border: 1px solid var(--b-chip-border); background: var(--b-chip-bg);
+      color: var(--b-text-secondary); text-decoration: none;
+      font-size: 0.75rem; font-weight: 600; transition: all 0.3s;
+    }
+    .share-btn:hover { border-color: var(--b-accent); color: var(--b-text); }
+
+    /* WEEK NAV */
+    .week-nav { max-width: 960px; margin: 0 auto; padding: 2rem; display: flex; justify-content: space-between; }
+    .week-nav-link {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem; color: var(--b-text-tertiary);
+      text-decoration: none; padding: 0.375rem 0.75rem; border-radius: 6px;
+      border: 1px solid var(--b-chip-border); transition: all 0.2s;
+    }
+    .week-nav-link:hover { color: var(--b-text); border-color: var(--b-accent); }
+
+    /* FOOTER */
+    .footer {
+      max-width: 960px; margin: 0 auto; text-align: center;
+      padding: 4rem 3rem; font-size: 0.8125rem;
+      color: var(--b-footer-text);
+      border-top: 1px solid var(--b-border);
+    }
+    .footer a { color: var(--b-footer-link); text-decoration: none; transition: color 0.2s; }
+    .footer a:hover { color: var(--b-accent); }
+
+    @view-transition { navigation: auto; }
+
+    @media (max-width: 600px) {
+      .nav-inner { padding: 0.75rem 1.5rem; }
+      .report-hero { padding: 6rem 1.5rem 3rem; }
+      .report-hero .header-title { font-size: clamp(2rem, 10vw, 3rem); max-width: 100%; }
+      .page { padding: 0 1.5rem 3rem; }
+      .section-summary { max-width: 100%; }
+      .section-summary:first-child { max-width: 100%; padding: 2rem; }
+      .section-summary .section-heading { margin-left: -0.5rem; font-size: 1.25rem; }
+      .section-summary:first-child .section-heading { margin-left: -0.5rem; font-size: 1.5rem; }
+      .highlight-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script>
+(function(){
+  var s=localStorage.getItem("theme");
+  if(s)document.documentElement.setAttribute("data-theme",s);
+})();
+</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<nav aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="../../" class="nav-site-title">Dev Pulse</a>
+    <a href="../../" class="nav-back">&larr; All weeks</a>
+  </div>
+</nav>
+
+<div class="report-hero">
+  <div class="report-hero-inner">
+    <div class="header-meta">
+      <a href="https://github.com/unhappychoice" class="header-author" target="_blank" rel="noopener nofollow">
+        <img src="https://avatars.githubusercontent.com/u/5608948?u&#x3D;6ca2fca8320cb6be5b802f6c5a6359933754ab2e&amp;v&#x3D;4" alt="unhappychoice" width="32" height="32" loading="lazy" />
+        <span>unhappychoice</span>
+      </a>
+      <span class="header-sep">&middot;</span>
+      <span class="header-date">2026-11-23 - 2026-11-29</span>
+    </div>
+    <h1 class="header-title">tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos</h1>
+    <p class="header-sub">A staggering week of automated factory PRs, a new release of the AI-powered repo management tool, and security hardening across the entire bitflyer and circleci toolchain.</p>
+  </div>
+</div>
+
+<main id="main-content">
+<article class="page">
+  <div class="overview">
+    <p>This was one of those weeks where the sheer scale of activity is almost hard to believe. 4,878 commits landed across more than a dozen repositories, with 796 PRs merged and 1,000 opened. The daily rhythm tells its own story: Monday opened strong at 1,095 commits, dipped mid-week, then absolutely exploded on Saturday with 2,236 — nearly half the week's total in a single day. The factory automation pipeline was clearly running hot.</p>
+  <p>The most narratively interesting thread was tolva-dev/tolva, which shipped v0.0.2 and racked up 122 PRs this week alone. The release brought Cargo.lock and yarn berry lockfile duplicate detection, CodeRabbit resolved-thread skipping, and the @tolva/plugin contract as a published package. Reading through the commit log is like watching a product take shape in fast-forward: from <code>stage:learn</code> and <code>improve.ignore</code> to a full daemon with health endpoints, a systemd unit, and a run log page. It's a repo that went from design docs to a working automated review and improvement system in what looks like a very compressed timeline.</p>
+  <p>The bitflyer ecosystem (cycle-flyer, bitflyer-cli, DroidFlyer, bitflyer the Ruby gem) dominated raw PR volume and showed a consistent pattern: security hardening and robustness fixes. ASAR integrity validation, Electron fuse disabling, HTTPS enforcement for webhooks, response header size limits, OCO counter-trade blocking, and token encryption at rest in Norimaki all landed this week. The circleci-cli similarly got bounded artifact download concurrency, new <code>env</code> and <code>approve</code> commands, and a major refactor splitting BuildWatcher concerns. It was a week defined by both building new things and making existing things significantly harder to break.</p>
+  
+  </div>
+  <div class="section-group">
+    <div class="section-group-header">
+      <h2 class="section-group-title">Summary</h2>
+      <div class="section-group-line"></div>
+      <span class="section-group-count">6 sections</span>
+    </div>
+  
+    <div class="section-summary">
+      <div class="section-type">deep-dive</div>
+      <div class="section-heading">tolva reaches v0.0.2: an AI repo manager taking shape</div>
+      <div class="section-body">tolva-dev/tolva is the most technically fascinating story this week. The v0.0.2 release landed features like duplicate lockfile version detection across Cargo.lock and yarn berry, a <code>tolva:hold</code> issue gate that stops writes while a hold is open, and base-branch-aware PR policy judgments. The commit history reads like a full product roadmap being executed: <code>stage:improve</code> hands agent-fixable rules to an LLM agent, <code>stage:revise</code> repairs conflicting dependency updates, and <code>operate:daemon</code> runs reviews and landing continuously. Publishing the plugin contract as <code>@tolva/plugin</code> this week signals it's ready for external extension.</div>
+  
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">repo</span> <span class="chip-value chip-default">tolva-dev/tolva</span></span>
+        <span class="chip"><span class="chip-label">PRs this week</span> <span class="chip-value chip-default">122</span></span>
+        <span class="chip"><span class="chip-label">release</span> <span class="chip-value chip-green">v0.0.2</span></span>
+        <span class="chip"><span class="chip-label">key feat</span> <span class="chip-value chip-default">tolva:hold gate</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">security-hardening</div>
+      <div class="section-heading">Security sprint across bitflyer and circleci stacks</div>
+      <div class="section-body">A clear theme emerged across the bitflyer and circleci repos this week: making things harder to exploit or corrupt. In cycle-flyer, ASAR integrity validation now runs before loading Electron app code, and dangerous Electron fuses are disabled in packaged builds. bitflyer-cli enforced HTTPS-only webhook delivery, added file-based webhook credential loading to avoid shell exposure, and blocked counter trades when OCO exits could reopen exposure. Norimaki encrypted the CircleCI API token at rest using Android Keystore and blocked plaintext token writes on Keystore failure. The circleci Ruby gem got webhook signature verification. This wasn't one big security audit — it was dozens of targeted fixes landing in parallel.</div>
+  
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">ASAR integrity</span> <span class="chip-value chip-default">cycle-flyer</span></span>
+        <span class="chip"><span class="chip-label">token encryption</span> <span class="chip-value chip-default">Norimaki</span></span>
+        <span class="chip"><span class="chip-label">webhook HTTPS</span> <span class="chip-value chip-default">bitflyer-cli</span></span>
+        <span class="chip"><span class="chip-label">sig verification</span> <span class="chip-value chip-default">circleci gem</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">activity-pattern</div>
+      <div class="section-heading">Saturday explosion: 2,236 commits in a single day</div>
+      <div class="section-body">The daily commit distribution this week was anything but flat. Monday (1,095) and Friday (1,174) were already strong, but Saturday (Nov 29) hit 2,236 — more than the combined total of Tuesday through Thursday. This kind of burst pattern is characteristic of automated factory pipelines catching up after a queue buildup, with revise-pull-request and implement branches rebasing and merging en masse. The mid-week dip (333 on Wednesday) suggests a natural pause or deliberate throttling before the weekend surge.</div>
+  
+      <div class="mini-heatmap">
+        <div class="mh-day">
+          <div class="mh-block mh-level-2">1095</div>
+          <div class="mh-label">Mon</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-2">938</div>
+          <div class="mh-label">Tue</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-1">333</div>
+          <div class="mh-label">Wed</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-2">802</div>
+          <div class="mh-label">Thu</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-1">382</div>
+          <div class="mh-label">Fri</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-3">1174</div>
+          <div class="mh-label">Sat</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-4">2236</div>
+          <div class="mh-label">Sun</div>
+        </div>
+      </div>
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">peak</span> <span class="chip-value chip-green">Sat 2,236</span></span>
+        <span class="chip"><span class="chip-label">trough</span> <span class="chip-value chip-default">Wed 333</span></span>
+        <span class="chip"><span class="chip-label">total</span> <span class="chip-value chip-default">4,878 commits</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">repo-summary</div>
+      <div class="section-heading">Eight repos over 70 PRs each — factory automation at scale</div>
+      <div class="section-body">The top eight repositories each cleared 70 PRs this week, with tolva-dev/tolva leading at 122 and bitflyer-tools/cycle-flyer close behind at 85. The factory branch naming convention (<code>factory/implement-*</code>, <code>factory/revise-pull-request-*</code>, <code>factory/improve-tests-*</code>) is visible across every repo, suggesting a unified automated pipeline generating, revising, and merging changes. The lines added vs. removed ratio (+114,576 vs. -22,707) skews heavily toward net new code, consistent with feature development rather than a cleanup sprint.</div>
+  
+  
+  
+      <div class="repo-bars">
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">tolva-dev/tolva</span>
+            <span class="repo-bar-value">122 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">bitflyer-tools/cycle-flyer</span>
+            <span class="repo-bar-value">85 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:70%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">bitflyer-tools/DroidFlyer</span>
+            <span class="repo-bar-value">80 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:66%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">bitflyer-tools/bitflyer-cli</span>
+            <span class="repo-bar-value">78 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:64%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">irasutoya-tools/irasutoya-cli</span>
+            <span class="repo-bar-value">78 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:64%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/oss-issue-opener</span>
+            <span class="repo-bar-value">78 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:64%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">circleci-tools/Norimaki</span>
+            <span class="repo-bar-value">73 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:60%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">circleci-tools/CircleCI</span>
+            <span class="repo-bar-value">72 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:59%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/tapline</span>
+            <span class="repo-bar-value">71 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:58%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">bitflyer-tools/bitflyer</span>
+            <span class="repo-bar-value">69 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:57%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">circleci-tools/circleci-cli</span>
+            <span class="repo-bar-value">67 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:55%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">irasutoya-tools/irasutoya</span>
+            <span class="repo-bar-value">57 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:47%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/color-hash.kt</span>
+            <span class="repo-bar-value">16 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:13%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/cycle-pusher</span>
+            <span class="repo-bar-value">14 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:11%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/steam.unhappychoice.com</span>
+            <span class="repo-bar-value">14 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:11%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/splashboard</span>
+            <span class="repo-bar-value">12 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:10%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">kotlinz/kotlinz</span>
+            <span class="repo-bar-value">11 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:9%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/terminal_image</span>
+            <span class="repo-bar-value">11 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:9%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/cycle-cropper</span>
+            <span class="repo-bar-value">11 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:9%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/gittype</span>
+            <span class="repo-bar-value">9 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:7%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/mdts</span>
+            <span class="repo-bar-value">6 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:5%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/gitlogue</span>
+            <span class="repo-bar-value">6 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:5%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/slack_channel_stats</span>
+            <span class="repo-bar-value">4 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:3%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/kobito</span>
+            <span class="repo-bar-value">4 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:3%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/blog</span>
+            <span class="repo-bar-value">3 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:2%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/RxSnackbar</span>
+            <span class="repo-bar-value">3 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:2%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">deariary/github-weekly-reporter</span>
+            <span class="repo-bar-value">2 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:2%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/steamfetch</span>
+            <span class="repo-bar-value">2 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:2%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/lintric</span>
+            <span class="repo-bar-value">1 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">tolva-dev/tolva</span> <span class="chip-value chip-default">122 PRs</span></span>
+        <span class="chip"><span class="chip-label">cycle-flyer</span> <span class="chip-value chip-default">85 PRs</span></span>
+        <span class="chip"><span class="chip-label">net lines</span> <span class="chip-value chip-green">+91,869</span></span>
+        <span class="chip"><span class="chip-label">repos active</span> <span class="chip-value chip-default">20+</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">commit-summary</div>
+      <div class="section-heading">Fix commits dominate, but features and perf sneak through</div>
+      <div class="section-body">Scanning the commit messages across repos, <code>fix:</code> prefixes dominate — but the interesting substance is in the specifics. Performance wins like 'reuse sorted order book depth for unchanged sides' (bitflyer gem), 'parallelize image decoding with rayon' (tapline), and 'index open notifications before processing the batch' (oss-issue-opener) show real optimization work happening alongside correctness fixes. Feature commits like 'add RANDOM/MIRROR play modifiers for key-lane shuffling' in tapline and 'add env command to manage CircleCI project environment variables' in circleci-cli stand out as genuinely user-facing additions. The steam.unhappychoice.com personal site also got a busy week: view transitions, a today's-pick roulette flow, multi-status filtering, and a full backlog page all landed.</div>
+  
+  
+      <div class="diff-bar">
+        <div class="diff-add" style="flex:114576"></div>
+        <div class="diff-del" style="flex:22707"></div>
+      </div>
+      <div class="diff-labels">
+        <span class="diff-label-add">+114,576</span>
+        <span class="diff-label-del">-22,707</span>
+      </div>
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">dominant prefix</span> <span class="chip-value chip-default">fix:</span></span>
+        <span class="chip"><span class="chip-label">notable perf</span> <span class="chip-value chip-default">rayon BGA decode</span></span>
+        <span class="chip"><span class="chip-label">notable feat</span> <span class="chip-value chip-default">RANDOM/MIRROR BMS</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">contribution-summary</div>
+      <div class="section-heading">kotlinz and deariary get some love too</div>
+      <div class="section-body">Outside the main cluster of personal and tool repos, two smaller contributions landed. kotlinz/kotlinz got a CI fix to trigger Dokka docs generation on the right inputs, plus a clarification of the MonadPlus right-zero equivalence for parsers — a niche but precise piece of Kotlin FP documentation. The deariary/github-weekly-reporter repo (the very tool producing this report) merged two Dependabot npm bumps, keeping its own dependencies current.</div>
+  
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">kotlinz/kotlinz</span> <span class="chip-value chip-default">2 PRs</span></span>
+        <span class="chip"><span class="chip-label">deariary/github-weekly-reporter</span> <span class="chip-value chip-default">2 PRs</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="section-group">
+    <div class="section-group-header">
+      <h2 class="section-group-title">Highlights</h2>
+      <div class="section-group-line"></div>
+      <span class="section-group-count">5 items</span>
+    </div>
+  
+    <div class="highlight-grid">
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-release">release</span>
+      <div class="highlight-title">v0.0.2</div>
+      <div class="highlight-meta">tolva-dev/tolva · released Nov 2026</div>
+      <div class="highlight-body">The second release of tolva ships Cargo.lock and yarn berry duplicate detection, CodeRabbit resolved-thread skipping, and the @tolva/plugin contract as a published npm package — marking the tool as ready for external extension.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/bitflyer-tools/cycle-flyer/pull/1257" target="_blank" rel="noopener nofollow">fix(socket): retry private-channel authentication after a transient failure</a></div>
+      <div class="highlight-meta">bitflyer-tools/cycle-flyer · merged · +166 -15 · 3 files</div>
+      <div class="highlight-body">A subtle but high-priority fix: the private channel authentication had no retry or deadline, meaning a single dropped acknowledgement would silently leave the channel unauthenticated. This adds retry logic with proper transient-error handling.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/bitflyer-tools/bitflyer-cli/pull/581" target="_blank" rel="noopener nofollow">fix: block counter trades when OCO exits can reopen exposure</a></div>
+      <div class="highlight-meta">bitflyer-tools/bitflyer-cli · open · +110 -27 · 3 files</div>
+      <div class="highlight-body">Before submitting a market offset, this PR now looks up both legs of active OCO parent orders and aborts if either leg matches — preventing a class of exposure-reopening bugs that could be costly in live trading.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/circleci-tools/CircleCI/pull/595" target="_blank" rel="noopener nofollow">fix: bound artifact download time by default</a></div>
+      <div class="highlight-meta">circleci-tools/CircleCI · open · +127 -10 · 5 files</div>
+      <div class="highlight-body">Sets a five-minute OkHttp call timeout for artifact downloads covering redirects and response body reads, with cancellation on expiry — closing a gap where stalled downloads could block indefinitely.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/unhappychoice/terminal_image/pull/641" target="_blank" rel="noopener nofollow">fix: cap URL image download responses</a></div>
+      <div class="highlight-meta">unhappychoice/terminal_image · open · +234 -9 · 4 files</div>
+      <div class="highlight-body">Streams HTTP/HTTPS response bodies into a tempfile with a shared 10 MiB limit, rejecting oversized Content-Length values before reading — a meaningful decompression-bomb and memory exhaustion defense.</div>
+    </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<div class="share-bar">
+  <span class="share-label">Share</span>
+  <a href="https://x.com/intent/tweet?url=https://unhappychoice.github.io/weekly-report/2026/W48/&text=tolva-dev%2Ftolva%20ships%20v0.0.2%20while%204%2C878%20commits%20land%20across%20a%20dozen%20repos&hashtags=GHWeeklyReporter" target="_blank" rel="noopener nofollow" class="share-btn share-x" aria-label="Share on X">𝕏</a>
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://unhappychoice.github.io/weekly-report/2026/W48/" target="_blank" rel="noopener nofollow" class="share-btn share-linkedin" aria-label="Share on LinkedIn">in</a>
+  <a href="https://bsky.app/intent/compose?text=tolva-dev%2Ftolva%20ships%20v0.0.2%20while%204%2C878%20commits%20land%20across%20a%20dozen%20repos%20https://unhappychoice.github.io/weekly-report/2026/W48/%20%23GHWeeklyReporter" target="_blank" rel="noopener nofollow" class="share-btn share-bsky" aria-label="Share on Bluesky">🦋</a>
+</div>
+
+<nav class="week-nav" aria-label="Week navigation">
+  <a href="../../2026/W47/" class="week-nav-link">&larr; Previous week</a>
+  <span></span>
+</nav>
+
+
+<footer class="footer">
+  <div class="theme-toggle-row">
+    <button class="theme-toggle" type="button" aria-label="Toggle theme">&#9790;&#65038; Dark</button>
+  </div>
+  Powered by <a href="https://deariary.com?utm_source=github-weekly-reporter&utm_medium=footer" target="_blank" rel="noopener">deariary</a>
+  &nbsp;&middot;&nbsp;
+  Generated with <a href="https://github.com/deariary/github-weekly-reporter" target="_blank" rel="noopener">github-weekly-reporter</a>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector(".theme-toggle");
+  if(!btn)return;
+  function current(){
+    return document.documentElement.getAttribute("data-theme")
+      || (matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");
+  }
+  function update(){btn.textContent=current()==="dark"?"\u2600\uFE0E Light":"\u263D\uFE0E Dark";}
+  update();
+  btn.addEventListener("click",function(){
+    var next=current()==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    localStorage.setItem("theme",next);
+    update();
+  });
+})();
+</script>
+</body>
+</html>
