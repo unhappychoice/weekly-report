@@ -14,6 +14,24 @@
       <height>630</height>
     </image>
     <item>
+      <title>tolva-dev/tolva&apos;s managed temp root, web sidebar overhaul, and CI log-aware repair agent</title>
+      <link>https://unhappychoice.github.io/weekly-report/2026/W49/</link>
+      <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W49/</guid>
+      <description>A week defined by tolva shipping storage self-management, a redesigned web UI, and a revise agent that can now read failing CI logs to fix itself — across 1,000 PRs and 7,380 commits.
+
+This was a week of serious infrastructure depth in tolva-dev/tolva. Three headline features landed back-to-back: managed temp directories with disk budgets and an `operate:prune` command, a complete web UI overhaul with a scoped left sidebar and information-design pass, and — most impressively — the revise agent gaining the ability to read failing CI job logs and use them to guide repairs. That last one closes a loop that previously required human intervention whenever `revise.test` output alone wasn&apos;t enough.
+
+The breadth of activity was staggering even by this account&apos;s standards. Eight major repositories saw meaningful feature work, not just dependency bumps: tolva-dev/tolva, kotlinz/kotlinz, unhappychoice/terminal_image, circleci-tools/CircleCI, bitflyer-tools/bitflyer, unhappychoice/cycle-pusher, unhappychoice/cycle-cropper, and unhappychoice/oss-issue-opener all received substantive PRs. The Monday burst of 3,244 commits set the pace for a week that never really slowed down, with tolva alone accumulating 196 PRs and the total across all repos hitting 1,000 opened and 915 merged.
+
+Two personal repos also got notable love: unhappychoice/oss-issue-opener shipped a hand-crafted feature to enrich pending release issues with release details and merged PRs, and unhappychoice/cycle-cropper got a one-line fix for a duplicate `mountImage` declaration that was silently blocking its entire test suite from loading. Small fix, big unblock.
+
+
+Commits: 7380, PRs: 1000, Reviews: 92</description>
+      <pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate>
+      <enclosure url="https://unhappychoice.github.io/weekly-report/2026/W49/og.png" type="image/png" length="0" />
+      <media:content url="https://unhappychoice.github.io/weekly-report/2026/W49/og.png" medium="image" type="image/png" width="1200" height="630" />
+    </item>
+    <item>
       <title>tolva-dev/tolva ships v0.0.2 while 4,878 commits land across a dozen repos</title>
       <link>https://unhappychoice.github.io/weekly-report/2026/W48/</link>
       <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W48/</guid>
