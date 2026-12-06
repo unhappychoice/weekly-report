@@ -1,0 +1,194 @@
+title: tolva-dev/tolva's managed temp root, web sidebar overhaul, and CI log-aware repair agent
+subtitle: A week defined by tolva shipping storage self-management, a redesigned web UI, and a revise agent that can now
+  read failing CI logs to fix itself — across 1,000 PRs and 7,380 commits.
+overview: >
+  This was a week of serious infrastructure depth in tolva-dev/tolva. Three headline features landed back-to-back:
+  managed temp directories with disk budgets and an `operate:prune` command, a complete web UI overhaul with a scoped
+  left sidebar and information-design pass, and — most impressively — the revise agent gaining the ability to read
+  failing CI job logs and use them to guide repairs. That last one closes a loop that previously required human
+  intervention whenever `revise.test` output alone wasn't enough.
+
+
+  The breadth of activity was staggering even by this account's standards. Eight major repositories saw meaningful
+  feature work, not just dependency bumps: tolva-dev/tolva, kotlinz/kotlinz, unhappychoice/terminal_image,
+  circleci-tools/CircleCI, bitflyer-tools/bitflyer, unhappychoice/cycle-pusher, unhappychoice/cycle-cropper, and
+  unhappychoice/oss-issue-opener all received substantive PRs. The Monday burst of 3,244 commits set the pace for a week
+  that never really slowed down, with tolva alone accumulating 196 PRs and the total across all repos hitting 1,000
+  opened and 915 merged.
+
+
+  Two personal repos also got notable love: unhappychoice/oss-issue-opener shipped a hand-crafted feature to enrich
+  pending release issues with release details and merged PRs, and unhappychoice/cycle-cropper got a one-line fix for a
+  duplicate `mountImage` declaration that was silently blocking its entire test suite from loading. Small fix, big
+  unblock.
+summaries:
+  - type: deep-dive
+    heading: tolva's self-healing repair agent now reads CI logs
+    body: "The biggest technical story this week was feat(revise): give the repair agent the failing CI job logs (+1341
+      -152, 57 files). Previously, revise's agent could only work from local `revise.test` output and did nothing useful
+      when CI failed for reasons outside that scope. Now it pulls the actual failing CI job logs and uses them as
+      context — closing a feedback loop that previously required a human to diagnose CI failures before revise could
+      act. The implementation wires CI log retrieval into the repair flow before the fix commands run, with the agent
+      making a judgment call on whether the fix commands were sufficient."
+    chips:
+      - label: PR
+        value: "feat(revise): CI logs"
+        color: default
+      - label: lines
+        value: +1341 -152
+        color: default
+      - label: files
+        value: 57 changed
+        color: default
+      - label: repo
+        value: tolva-dev/tolva
+        color: default
+  - type: repo-summary
+    heading: Eight repos with real feature work, not just bumps
+    body: tolva-dev/tolva led with 196 PRs covering storage management, web UI, usage billing modes, forge links, and the
+      revise CI log feature. kotlinz/kotlinz hit 124 PRs with deep functional programming work — stack-safe parser
+      binds, optics improvements, and resource cleanup fixes. unhappychoice/terminal_image saw 110 PRs focused on
+      PNG/Kitty/Sixel rendering correctness and performance. circleci-tools/CircleCI and bitflyer-tools/bitflyer each
+      cracked 95+ PRs with API client hardening across async admission, WebSocket reliability, and order book
+      performance. The cycle-pusher and cycle-cropper repos rounded out the week with Pusher channel subscription
+      correctness and cropper lifecycle fixes.
+    chips:
+      - label: tolva-dev/tolva
+        value: 196 PRs
+        color: default
+      - label: kotlinz/kotlinz
+        value: 124 PRs
+        color: default
+      - label: terminal_image
+        value: 110 PRs
+        color: default
+      - label: total repos
+        value: 8 active
+        color: default
+  - type: activity-pattern
+    heading: "Monday detonation: 3,244 commits in a single day"
+    body: The week opened with an extraordinary Monday burst of 3,244 commits — more than the entire rest of the week
+      combined across any two-day window. Tuesday dropped to 605 before rebounding Wednesday through Friday in the
+      800–1,463 range. Sunday finished at 1,097, suggesting the pace never fully wound down. The 7,380 total commits
+      across seven days averages over 1,000 per day, which is only possible with heavily automated factory/implement and
+      factory/improve branch pipelines running in parallel across a dozen repos.
+    chips:
+      - label: peak
+        value: Mon 3,244
+        color: green
+      - label: low
+        value: Fri 212
+        color: default
+      - label: total
+        value: 7,380 commits
+        color: default
+      - label: daily avg
+        value: ~1,054
+        color: default
+  - type: deep-dive
+    heading: "tolva web UI: sidebar, forge links, and billing modes"
+    body: "Three web UI PRs landed in quick succession this week. feat(web): left sidebar grouped by scope (+1992 -343, 59
+      files) restructured the entire `operate:serve` interface with repository and settings pages, job analytics, and a
+      new design system. feat(web): link pull requests, issues, commits, and files to the forge (+689 -173, 52 files)
+      added `↗` links throughout the UI — on every PR number, commit, and file path. feat(usage): tell flat-rate plans
+      from metered billing (+1977 -175, 71 files) fixed a real UX problem: owners on Claude Code Pro or ChatGPT Plus
+      were seeing USD cost figures that meant nothing to them, so tolva now detects flat-rate plans and shows rate-limit
+      usage instead."
+    chips:
+      - label: sidebar PR
+        value: +1992 -343
+        color: default
+      - label: forge links
+        value: +689 -173
+        color: default
+      - label: billing modes
+        value: +1977 -175
+        color: default
+  - type: tech-debt
+    heading: Duplicate declaration unblocks cycle-cropper's entire test suite
+    body: "fix(test): remove duplicate mountImage declaration in unhappychoice/cycle-cropper was a one-line change (-1 line,
+      1 file) that had an outsized impact: the duplicate declaration in `test/initial-crop.test.cjs` was preventing
+      Node.js from loading the test suite at all, silently blocking all 74 tests. It was verified locally with Node.js
+      24.23.0 and Yarn 1.22.22 with a frozen lockfile, full lint, formatting, and coverage threshold checks. The ratio
+      of blast radius to diff size here is hard to beat."
+    chips:
+      - label: change
+        value: -1 line
+        color: default
+      - label: tests unblocked
+        value: 74 tests
+        color: green
+      - label: repo
+        value: cycle-cropper
+        color: default
+  - type: deep-dive
+    heading: "oss-issue-opener: pending release issues get a major upgrade"
+    body: "feat: enrich pending release issues with release details and merged PRs in unhappychoice/oss-issue-opener (+599
+      -113, 25 files) was a hand-crafted feature rather than a factory-generated one. Previously, pending release issues
+      only listed up to five changed source files and a compare link, and were never updated after creation. Now they
+      include the latest release tag, publication date, number of merged PRs since the last release, and stay current as
+      new PRs land. This is the kind of quality-of-life improvement that makes release tracking actually useful."
+    chips:
+      - label: lines
+        value: +599 -113
+        color: default
+      - label: files
+        value: 25 changed
+        color: default
+      - label: priority
+        value: medium
+        color: default
+highlights:
+  - type: pr
+    title: "feat(revise): give the repair agent the failing CI job logs"
+    repo: tolva-dev/tolva
+    meta: merged Dec 2026 · +1341 -152 · 57 files
+    body: "Closes the most painful gap in the revise loop: the agent can now see why CI failed and use those logs to guide
+      repairs, rather than being blind to anything outside local test output."
+    url: https://github.com/tolva-dev/tolva/pull/489
+  - type: pr
+    title: "feat(storage): managed temp root, disk budgets, and operate:prune"
+    repo: tolva-dev/tolva
+    meta: merged Dec 2026 · +1595 -182 · 74 files
+    body: tolva now manages its own temp directories under a controlled root with mode 0700, cleans up on exit and on
+      SIGINT/SIGTERM, and exposes disk budgets with an explicit prune command — no more relying on the OS to clean up
+      after it.
+    url: https://github.com/tolva-dev/tolva/pull/433
+  - type: pr
+    title: "feat(web): left sidebar grouped by scope, and an information-design pass over every page"
+    repo: tolva-dev/tolva
+    meta: merged Dec 2026 · +1992 -343 · 59 files
+    body: A complete redesign of the operate:serve web UI with scoped navigation, repository and settings pages, and a
+      consistent design system — the biggest visual overhaul the web UI has seen.
+    url: https://github.com/tolva-dev/tolva/pull/504
+  - type: pr
+    title: "feat: enrich pending release issues with release details and merged PRs"
+    repo: unhappychoice/oss-issue-opener
+    meta: merged Dec 2026 · +599 -113 · 25 files
+    body: Pending release issues now include the release tag, date, and merged PR count, and stay updated — turning them
+      from static snapshots into living release trackers.
+    url: https://github.com/unhappychoice/oss-issue-opener/pull/849
+  - type: pr
+    title: "fix(test): remove duplicate mountImage declaration"
+    repo: unhappychoice/cycle-cropper
+    meta: merged Dec 2026 · +0 -1 · 1 file
+    body: One line removed, 74 tests unblocked — the duplicate declaration was silently preventing Node.js from loading the
+      entire test suite.
+    url: https://github.com/unhappychoice/cycle-cropper/pull/281
+ticker:
+  - label: MONDAY MASSACRE
+    text: "@unhappychoice detonates 3,244 commits in a single day. Markets rattled."
+  - label: SELF-HEALING AI
+    text: "@unhappychoice teaches the repair agent to read its own CI failures. Skynet postponed."
+  - label: ONE LINE HERO
+    text: "@unhappychoice removes 1 line, unblocks 74 tests. Efficiency experts weep."
+  - label: THOUSAND PR CLUB
+    text: "@unhappychoice opens exactly 1,000 PRs in a week. Coincidence? We think not."
+  - label: STORAGE REFORM
+    text: "@unhappychoice gives tolva its own temp root. OS janitors reportedly relieved."
+  - label: WEB OVERHAUL
+    text: "@unhappychoice redesigns the entire operate:serve UI in one PR. 59 files changed."
+  - label: BILLING TRUTH
+    text: "@unhappychoice stops showing flat-rate users meaningless USD figures. Chaos averted."
+  - label: MULTI-REPO RAMPAGE
+    text: "@unhappychoice touches 8 repos with real features this week. Witnesses describe a blur."
