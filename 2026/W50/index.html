@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>876 PRs merged across 8 repos in a single week of factory-driven chaos - 2026-12-07 - 2026-12-13</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="From Pusher channel isolation fixes to PNG scanline perf wins, unhappychoice&#x27;s automated factory pipeline ran at full throttle across Kotlin, Ruby, and TypeScript." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta property="og:title" content="876 PRs merged across 8 repos in a single week of factory-driven chaos" />
+  <meta property="og:description" content="From Pusher channel isolation fixes to PNG scanline perf wins, unhappychoice&#x27;s automated factory pipeline ran at full throttle across Kotlin, Ruby, and TypeScript." />
+  <meta property="og:image" content="https://unhappychoice.github.io/weekly-report/2026/W50/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://unhappychoice.github.io/weekly-report/2026/W50/" />
+  <meta property="og:site_name" content="unhappychoice Weekly Reports" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="876 PRs merged across 8 repos in a single week of factory-driven chaos" />
+  <meta name="twitter:description" content="From Pusher channel isolation fixes to PNG scanline perf wins, unhappychoice&#x27;s automated factory pipeline ran at full throttle across Kotlin, Ruby, and TypeScript." />
+  <meta name="twitter:image" content="https://unhappychoice.github.io/weekly-report/2026/W50/og.png" />
+  <meta name="author" content="unhappychoice" />
+  <meta name="theme-color" content="#050505" />
+  <meta property="article:published_time" content="2026-12-13" />
+  <meta property="article:author" content="https://github.com/unhappychoice" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/5608948?u&#x3D;6ca2fca8320cb6be5b802f6c5a6359933754ab2e&amp;v&#x3D;4" />
+  <link rel="canonical" href="https://unhappychoice.github.io/weekly-report/2026/W50/" />
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://unhappychoice.github.io/weekly-report/feed.xml" />
+  <meta name="view-transition" content="same-origin" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "876 PRs merged across 8 repos in a single week of factory-driven chaos",
+    "description": "From Pusher channel isolation fixes to PNG scanline perf wins, unhappychoice's automated factory pipeline ran at full throttle across Kotlin, Ruby, and TypeScript.",
+    "author": {
+      "@type": "Person",
+      "name": "unhappychoice",
+      "url": "https://github.com/unhappychoice"
+    },
+    "image": "https://unhappychoice.github.io/weekly-report/2026/W50/og.png",
+    "datePublished": "2026-12-13"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://unhappychoice.github.io/weekly-report/" },
+      { "@type": "ListItem", "position": 2, "name": "2026-12-07 - 2026-12-13", "item": "https://unhappychoice.github.io/weekly-report/2026/W50/" }
+    ]
+  }
+  </script>
+  <style>
+    
+  :root { 
+    --b-bg: #050505;
+    --b-bg-hero: #0a0a0a;
+    --b-text: #e0e0e0;
+    --b-text-secondary: rgba(255,255,255,0.65);
+    --b-text-tertiary: rgba(255,255,255,0.3);
+    --b-heading: #ffffff;
+    --b-border: rgba(255,255,255,0.08);
+    --b-border-subtle: rgba(255,255,255,0.04);
+    --b-accent: #39d353;
+    --b-card-bg: rgba(255,255,255,0.02);
+    --b-chip-bg: rgba(255,255,255,0.04);
+    --b-chip-border: rgba(255,255,255,0.08);
+    --b-green: #3fb950;
+    --b-red: #f85149;
+    --b-badge-pr: #8957e5;
+    --b-badge-release: #238636;
+    --b-badge-issue: #d29922;
+    --b-badge-discussion: #58a6ff;
+    --b-heatmap-0: rgba(255,255,255,0.03);
+    --b-heatmap-1: #0e4429;
+    --b-heatmap-2: #006d32;
+    --b-heatmap-3: #26a641;
+    --b-heatmap-4: #39d353;
+    --b-heatmap-4-text: #000;
+    --b-nav-bg: rgba(5,5,5,0.8);
+    --b-nav-title: rgba(255,255,255,0.4);
+    --b-sep: rgba(255,255,255,0.15);
+    --b-hero-sub: rgba(255,255,255,0.5);
+    --b-footer-text: rgba(255,255,255,0.3);
+    --b-footer-link: rgba(255,255,255,0.5);
+    --b-grain-opacity: 0.03;
+ }
+  @media (prefers-color-scheme: light) { :root { 
+    --b-bg: #fafafa;
+    --b-bg-hero: #f0f0f0;
+    --b-text: #1a1a1a;
+    --b-text-secondary: rgba(0,0,0,0.6);
+    --b-text-tertiary: rgba(0,0,0,0.35);
+    --b-heading: #000000;
+    --b-border: rgba(0,0,0,0.1);
+    --b-border-subtle: rgba(0,0,0,0.05);
+    --b-accent: #1a7f37;
+    --b-card-bg: rgba(0,0,0,0.02);
+    --b-chip-bg: rgba(0,0,0,0.04);
+    --b-chip-border: rgba(0,0,0,0.1);
+    --b-green: #1a7f37;
+    --b-red: #cf222e;
+    --b-badge-pr: #8250df;
+    --b-badge-release: #1a7f37;
+    --b-badge-issue: #9a6700;
+    --b-badge-discussion: #0969da;
+    --b-heatmap-0: rgba(0,0,0,0.04);
+    --b-heatmap-1: #d0e8d0;
+    --b-heatmap-2: #a0d0a0;
+    --b-heatmap-3: #60b060;
+    --b-heatmap-4: #1a7f37;
+    --b-heatmap-4-text: #fff;
+    --b-nav-bg: rgba(250,250,250,0.85);
+    --b-nav-title: rgba(0,0,0,0.45);
+    --b-sep: rgba(0,0,0,0.15);
+    --b-hero-sub: rgba(0,0,0,0.45);
+    --b-footer-text: rgba(0,0,0,0.35);
+    --b-footer-link: rgba(0,0,0,0.5);
+    --b-grain-opacity: 0.02;
+ } }
+  html[data-theme="dark"] { 
+    --b-bg: #050505;
+    --b-bg-hero: #0a0a0a;
+    --b-text: #e0e0e0;
+    --b-text-secondary: rgba(255,255,255,0.65);
+    --b-text-tertiary: rgba(255,255,255,0.3);
+    --b-heading: #ffffff;
+    --b-border: rgba(255,255,255,0.08);
+    --b-border-subtle: rgba(255,255,255,0.04);
+    --b-accent: #39d353;
+    --b-card-bg: rgba(255,255,255,0.02);
+    --b-chip-bg: rgba(255,255,255,0.04);
+    --b-chip-border: rgba(255,255,255,0.08);
+    --b-green: #3fb950;
+    --b-red: #f85149;
+    --b-badge-pr: #8957e5;
+    --b-badge-release: #238636;
+    --b-badge-issue: #d29922;
+    --b-badge-discussion: #58a6ff;
+    --b-heatmap-0: rgba(255,255,255,0.03);
+    --b-heatmap-1: #0e4429;
+    --b-heatmap-2: #006d32;
+    --b-heatmap-3: #26a641;
+    --b-heatmap-4: #39d353;
+    --b-heatmap-4-text: #000;
+    --b-nav-bg: rgba(5,5,5,0.8);
+    --b-nav-title: rgba(255,255,255,0.4);
+    --b-sep: rgba(255,255,255,0.15);
+    --b-hero-sub: rgba(255,255,255,0.5);
+    --b-footer-text: rgba(255,255,255,0.3);
+    --b-footer-link: rgba(255,255,255,0.5);
+    --b-grain-opacity: 0.03;
+ }
+  html[data-theme="light"] { 
+    --b-bg: #fafafa;
+    --b-bg-hero: #f0f0f0;
+    --b-text: #1a1a1a;
+    --b-text-secondary: rgba(0,0,0,0.6);
+    --b-text-tertiary: rgba(0,0,0,0.35);
+    --b-heading: #000000;
+    --b-border: rgba(0,0,0,0.1);
+    --b-border-subtle: rgba(0,0,0,0.05);
+    --b-accent: #1a7f37;
+    --b-card-bg: rgba(0,0,0,0.02);
+    --b-chip-bg: rgba(0,0,0,0.04);
+    --b-chip-border: rgba(0,0,0,0.1);
+    --b-green: #1a7f37;
+    --b-red: #cf222e;
+    --b-badge-pr: #8250df;
+    --b-badge-release: #1a7f37;
+    --b-badge-issue: #9a6700;
+    --b-badge-discussion: #0969da;
+    --b-heatmap-0: rgba(0,0,0,0.04);
+    --b-heatmap-1: #d0e8d0;
+    --b-heatmap-2: #a0d0a0;
+    --b-heatmap-3: #60b060;
+    --b-heatmap-4: #1a7f37;
+    --b-heatmap-4-text: #fff;
+    --b-nav-bg: rgba(250,250,250,0.85);
+    --b-nav-title: rgba(0,0,0,0.45);
+    --b-sep: rgba(0,0,0,0.15);
+    --b-hero-sub: rgba(0,0,0,0.45);
+    --b-footer-text: rgba(0,0,0,0.35);
+    --b-footer-link: rgba(0,0,0,0.5);
+    --b-grain-opacity: 0.02;
+ }
+
+    
+  .theme-toggle-row {
+    margin-bottom: 1rem;
+  }
+  .theme-toggle {
+    background: none; border: none;
+    color: var(--b-text-tertiary); cursor: pointer;
+    font-size: 0.8125rem; line-height: 1;
+    padding: 0; opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+  .theme-toggle:hover { opacity: 1; }
+
+
+    @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* GRAIN */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: var(--b-grain-opacity);
+    }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      padding: 0.5rem 1rem; background: var(--b-accent); color: var(--b-bg);
+      border-radius: 0 0 6px 6px; z-index: 200; font-size: 0.875rem; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+    :focus-visible { outline: 2px solid var(--b-accent); outline-offset: 2px; }
+
+    body {
+      font-family: 'Schibsted Grotesk', sans-serif;
+      background: var(--b-bg);
+      color: var(--b-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    code {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.875em;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      background: var(--b-chip-bg);
+      border: 1px solid var(--b-chip-border);
+    }
+
+    /* ===== NAV (matches index 960px) ===== */
+    nav[aria-label="Site navigation"] {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--b-nav-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--b-border);
+    }
+    .nav-inner {
+      max-width: 960px; margin: 0 auto;
+      padding: 0.75rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      min-height: 56px;
+    }
+    nav a { color: var(--b-text); text-decoration: none; }
+    .nav-site-title {
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--b-nav-title);
+      white-space: nowrap;
+    }
+    .nav-back {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      color: var(--b-text-tertiary);
+      padding: 0.375rem 0.75rem; border-radius: 6px;
+      border: 1px solid var(--b-chip-border); transition: all 0.2s;
+    }
+    .nav-back:hover { color: var(--b-text); border-color: var(--b-accent); }
+
+    /* ===== REPORT HERO ===== */
+    .report-hero {
+      position: relative;
+      background: var(--b-bg-hero);
+      padding: 8rem 3rem 4rem;
+      margin-bottom: 4rem;
+      overflow: hidden;
+    }
+    .report-hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 900px; height: 400px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, var(--b-accent) / 0.06, transparent 70%);
+      pointer-events: none;
+    }
+    .report-hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .report-hero .header-meta {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.8125rem; color: var(--b-text-tertiary);
+    }
+    .report-hero .header-sep { color: var(--b-sep); }
+    .report-hero .header-date {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .report-hero .header-author {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--b-text-secondary);
+      font-weight: 500; transition: color 0.3s;
+    }
+    .report-hero .header-author:hover { color: var(--b-accent); }
+    .report-hero .header-author img {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--b-accent) 25%, transparent);
+    }
+    .report-hero .header-title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      color: var(--b-heading);
+      margin-bottom: 1.25rem;
+      max-width: 80%;
+    }
+    .report-hero .header-sub {
+      font-size: 1.25rem;
+      color: var(--b-hero-sub);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    /* ===== CONTENT ===== */
+    .page {
+      max-width: 960px; margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    /* OVERVIEW */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .overview {
+      padding: 0 0 2rem;
+      margin-bottom: 4rem;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fade-up 0.5s ease both;
+    }
+    .overview p {
+      font-size: 1.0625rem; color: var(--b-text-secondary);
+      line-height: 1.9; margin-bottom: 1.25rem;
+    }
+    .overview p:last-child { margin-bottom: 0; }
+    .overview strong { color: var(--b-text); font-weight: 500; }
+
+    /* SECTION GROUP */
+    .section-group { margin-bottom: 5rem; }
+    .section-group-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-group-title {
+      font-size: clamp(3rem, 8vw, 5rem); font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+    .section-group-line { flex: 1; height: 1px; background: var(--b-border); }
+    .section-group-count {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      color: var(--b-text-tertiary); letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* SUMMARY CARDS - alternating wide offset */
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-summary:nth-child(2) { animation-delay: 0.05s; }
+    .section-summary:nth-child(3) { animation-delay: 0.1s; }
+    .section-summary:nth-child(4) { animation-delay: 0.15s; }
+    .section-summary:nth-child(5) { animation-delay: 0.2s; }
+    .section-summary:nth-child(6) { animation-delay: 0.25s; }
+    .section-summary {
+      margin-bottom: 2.5rem;
+      padding: 2rem 0 2rem 2.5rem;
+      border: none;
+      border-left: 2px solid var(--b-chip-border);
+      background: none;
+      max-width: 600px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: card-enter 0.4s ease both;
+      position: relative;
+    }
+    .section-summary:hover {
+      border-left-color: var(--b-accent);
+    }
+    .section-summary:first-child {
+      max-width: 700px;
+      padding: 2.5rem 0 2.5rem 3rem;
+      border-left-width: 3px;
+      border-left-color: color-mix(in srgb, var(--b-accent) 25%, transparent);
+    }
+    .section-summary:nth-child(even):not(:first-child) {
+      margin-left: auto;
+    }
+    .section-summary:nth-child(odd):not(:first-child) {
+      margin-right: auto;
+    }
+    .section-summary:hover {
+      transform: translateX(4px);
+    }
+    .section-summary .section-heading {
+      font-size: 2rem; font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-left: -5rem;
+      margin-bottom: 1rem;
+      color: var(--b-heading);
+    }
+    .section-summary:first-child .section-heading {
+      margin-left: -6rem;
+      font-size: 2.75rem;
+    }
+    .section-summary .section-type {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--b-accent); margin-bottom: 0.75rem;
+    }
+    .section-summary .section-body {
+      font-size: 1rem; color: var(--b-text-secondary); line-height: 1.85;
+    }
+
+    /* DATA CHIPS */
+    .data-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .chip {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      padding: 0.3rem 0.65rem; border-radius: 6px;
+      background: var(--b-chip-bg); border: 1px solid var(--b-chip-border);
+      color: var(--b-text-secondary);
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      transition: all 0.2s ease;
+    }
+    .chip:hover { border-color: color-mix(in srgb, var(--b-accent) 40%, transparent); }
+    .chip-green { color: var(--b-green); font-weight: 600; }
+    .chip-red { color: var(--b-red); font-weight: 600; }
+    .chip-default { font-weight: 600; }
+
+    /* HIGHLIGHT GRID */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* HIGHLIGHT CARD */
+    .highlight-card {
+      background: var(--b-card-bg);
+      border: 1px solid var(--b-chip-border);
+      border-radius: 12px;
+      padding: 2rem;
+      animation: card-enter 0.4s ease both;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .highlight-card:nth-child(2) { animation-delay: 0.05s; }
+    .highlight-card:nth-child(3) { animation-delay: 0.1s; }
+    .highlight-card:nth-child(4) { animation-delay: 0.15s; }
+    .highlight-card:nth-child(5) { animation-delay: 0.2s; }
+    .highlight-card:hover {
+      border-color: color-mix(in srgb, var(--b-badge-pr) 30%, transparent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px color-mix(in srgb, var(--b-badge-pr) 8%, transparent), 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .highlight-badge {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      display: inline-block; padding: 0.2rem 0.5rem;
+      border-radius: 4px; margin-bottom: 0.75rem; color: #fff;
+    }
+    .highlight-pr { background: var(--b-badge-pr); }
+    .highlight-release { background: var(--b-badge-release); }
+    .highlight-issue { background: var(--b-badge-issue); color: #000; }
+    .highlight-discussion { background: var(--b-badge-discussion); color: #000; }
+    .highlight-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.375rem; letter-spacing: -0.01em; }
+    .highlight-meta {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      color: var(--b-text-tertiary); margin-bottom: 0.75rem; letter-spacing: 0.02em;
+    }
+    .highlight-title a { color: var(--b-text); text-decoration: none; transition: color 0.2s; }
+    .highlight-title a:hover { color: var(--b-accent); }
+    .highlight-body { font-size: 0.9375rem; color: var(--b-text-secondary); line-height: 1.75; }
+
+    /* MINI HEATMAP */
+    .mini-heatmap { display: flex; gap: 4px; margin-top: 1.25rem; }
+    .mh-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .mh-block {
+      width: 44px; height: 44px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace; font-size: 0.8125rem; font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mh-block:hover { transform: scale(1.15); }
+    .mh-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--b-text-tertiary); }
+    .mh-level-0 { background: var(--b-heatmap-0); color: var(--b-text-tertiary); }
+    .mh-level-1 { background: var(--b-heatmap-1); }
+    .mh-level-2 { background: var(--b-heatmap-2); }
+    .mh-level-3 { background: var(--b-heatmap-3); }
+    .mh-level-4 { background: var(--b-heatmap-4); color: var(--b-heatmap-4-text); }
+
+    /* DIFF BAR */
+    .diff-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+    .diff-add { background: var(--b-green); height: 100%; }
+    .diff-del { background: var(--b-red); height: 100%; }
+    .diff-labels { display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 0.6875rem; }
+    .diff-label-add { color: var(--b-green); }
+    .diff-label-del { color: var(--b-red); }
+
+    /* REPO BARS */
+    .repo-bars { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .repo-bar-item { font-size: 0.75rem; }
+    .repo-bar-header { display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+    .repo-bar-label { font-family: 'Space Mono', monospace; color: var(--b-text-secondary); font-size: 0.6875rem; }
+    .repo-bar-track { width: 100%; height: 4px; border-radius: 2px; background: var(--b-chip-bg); overflow: hidden; }
+    .repo-bar-fill { height: 100%; border-radius: 2px; background: var(--b-accent); transition: width 0.5s ease; }
+    .repo-bar-value { font-family: 'Space Mono', monospace; color: var(--b-text-tertiary); font-size: 0.6875rem; }
+
+    /* SHARE BAR */
+    .share-bar { max-width: 960px; margin: 3rem auto 0; padding: 2rem 3rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+    .share-label { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--b-text-tertiary); text-transform: uppercase; letter-spacing: 0.2em; }
+    .share-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 6px;
+      border: 1px solid var(--b-chip-border); background: var(--b-chip-bg);
+      color: var(--b-text-secondary); text-decoration: none;
+      font-size: 0.75rem; font-weight: 600; transition: all 0.3s;
+    }
+    .share-btn:hover { border-color: var(--b-accent); color: var(--b-text); }
+
+    /* WEEK NAV */
+    .week-nav { max-width: 960px; margin: 0 auto; padding: 2rem; display: flex; justify-content: space-between; }
+    .week-nav-link {
+      font-family: 'Space Mono', monospace; font-size: 0.6875rem; color: var(--b-text-tertiary);
+      text-decoration: none; padding: 0.375rem 0.75rem; border-radius: 6px;
+      border: 1px solid var(--b-chip-border); transition: all 0.2s;
+    }
+    .week-nav-link:hover { color: var(--b-text); border-color: var(--b-accent); }
+
+    /* FOOTER */
+    .footer {
+      max-width: 960px; margin: 0 auto; text-align: center;
+      padding: 4rem 3rem; font-size: 0.8125rem;
+      color: var(--b-footer-text);
+      border-top: 1px solid var(--b-border);
+    }
+    .footer a { color: var(--b-footer-link); text-decoration: none; transition: color 0.2s; }
+    .footer a:hover { color: var(--b-accent); }
+
+    @view-transition { navigation: auto; }
+
+    @media (max-width: 600px) {
+      .nav-inner { padding: 0.75rem 1.5rem; }
+      .report-hero { padding: 6rem 1.5rem 3rem; }
+      .report-hero .header-title { font-size: clamp(2rem, 10vw, 3rem); max-width: 100%; }
+      .page { padding: 0 1.5rem 3rem; }
+      .section-summary { max-width: 100%; }
+      .section-summary:first-child { max-width: 100%; padding: 2rem; }
+      .section-summary .section-heading { margin-left: -0.5rem; font-size: 1.25rem; }
+      .section-summary:first-child .section-heading { margin-left: -0.5rem; font-size: 1.5rem; }
+      .highlight-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script>
+(function(){
+  var s=localStorage.getItem("theme");
+  if(s)document.documentElement.setAttribute("data-theme",s);
+})();
+</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<nav aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="../../" class="nav-site-title">Dev Pulse</a>
+    <a href="../../" class="nav-back">&larr; All weeks</a>
+  </div>
+</nav>
+
+<div class="report-hero">
+  <div class="report-hero-inner">
+    <div class="header-meta">
+      <a href="https://github.com/unhappychoice" class="header-author" target="_blank" rel="noopener nofollow">
+        <img src="https://avatars.githubusercontent.com/u/5608948?u&#x3D;6ca2fca8320cb6be5b802f6c5a6359933754ab2e&amp;v&#x3D;4" alt="unhappychoice" width="32" height="32" loading="lazy" />
+        <span>unhappychoice</span>
+      </a>
+      <span class="header-sep">&middot;</span>
+      <span class="header-date">2026-12-07 - 2026-12-13</span>
+    </div>
+    <h1 class="header-title">876 PRs merged across 8 repos in a single week of factory-driven chaos</h1>
+    <p class="header-sub">From Pusher channel isolation fixes to PNG scanline perf wins, unhappychoice&#x27;s automated factory pipeline ran at full throttle across Kotlin, Ruby, and TypeScript.</p>
+  </div>
+</div>
+
+<main id="main-content">
+<article class="page">
+  <div class="overview">
+    <p>This week was defined by sheer volume and breadth. 2,318 commits, 876 PRs opened, 854 merged — numbers that only make sense when you understand the factory pipeline driving most of it. The week peaked on Friday (Dec 12 → 594 commits) and Thursday (571), with a brief breather on Saturday before Sunday roared back. Eight repos were actively churning, spanning Kotlin functional programming, Ruby image rendering, TypeScript reactive cropping, and a CircleCI API client.</p>
+  <p>The most technically interesting thread ran through <code>unhappychoice/cycle-pusher</code>, where a relentless series of fixes tackled real edge cases in Pusher SDK behavior: isolating presence roster resets from public observers, bounding deferred send-error queues, preventing recursive invalid-event failure callbacks, and redacting credentials from debug logs. These weren't cosmetic — they're the kind of fixes that come from actually stress-testing a real-time SDK. Meanwhile, <code>unhappychoice/terminal_image</code> saw a parallel push on PNG rendering performance: streaming non-interlaced rows one scanline at a time, skipping Sub-row reconstruction for unused rows, and lazily allocating unfilter scratch space.</p>
+  <p>Cross-cutting all of this was a CI hygiene campaign: credential persistence disabled across a dozen workflows, Android SDK prerequisites enforced before Gradle runs, RuboCop lint added to RSpec specs, and release note generation wired up for npm packages. The factory generates the PRs, but the patterns in what gets fixed reveal a developer who cares deeply about correctness at the edges.</p>
+  
+  </div>
+  <div class="section-group">
+    <div class="section-group-header">
+      <h2 class="section-group-title">Summary</h2>
+      <div class="section-group-line"></div>
+      <span class="section-group-count">6 sections</span>
+    </div>
+  
+    <div class="section-summary">
+      <div class="section-type">deep-dive</div>
+      <div class="section-heading">Pusher SDK edge cases, one fix at a time</div>
+      <div class="section-body">The <code>cycle-pusher</code> commit log reads like a stress-test report: bounding the deferred send-error queue, isolating presence sender metadata between selectors, scoping acknowledgement timeout cleanup to the expired attempt, preventing recursive invalid-event failure callbacks, and redacting subscription credentials from debug logs. Each fix is small and surgical, but together they paint a picture of a real-time SDK being hardened against every observable failure mode. The feat that ties it together — <code>feat: expose per-channel subscription state</code> — suggests this hardening work is building toward a more observable, debuggable public API.</div>
+  
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">repo</span> <span class="chip-value chip-default">cycle-pusher</span></span>
+        <span class="chip"><span class="chip-label">PRs merged</span> <span class="chip-value chip-default">106</span></span>
+        <span class="chip"><span class="chip-label">notable fix</span> <span class="chip-value chip-default">credential redaction</span></span>
+        <span class="chip"><span class="chip-label">new feature</span> <span class="chip-value chip-green">per-channel subscription state</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">deep-dive</div>
+      <div class="section-heading">PNG rendering performance sprint in terminal_image</div>
+      <div class="section-body">The <code>terminal_image</code> repo saw a focused performance push this week: streaming non-interlaced PNG rows one scanline at a time, skipping reconstruction of unused Sub-filter rows, removing per-cell ANSI attribute array allocations, assembling wide scanlines with linear copying, and allocating unfilter scratch space lazily. These aren't micro-optimizations for fun — they directly reduce memory pressure and latency when rendering large images in a terminal, which matters a lot for the user-facing CLI. The refactor to delegate preview preparation and rendering to backends (<code>+245 -165</code> across 11 files) set the structural foundation for all of it.</div>
+  
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">repo</span> <span class="chip-value chip-default">terminal_image</span></span>
+        <span class="chip"><span class="chip-label">PRs merged</span> <span class="chip-value chip-default">104</span></span>
+        <span class="chip"><span class="chip-label">key refactor</span> <span class="chip-value chip-default">+245 -165 · 11 files</span></span>
+        <span class="chip"><span class="chip-label">focus</span> <span class="chip-value chip-green">PNG perf + memory</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">repo-summary</div>
+      <div class="section-heading">Eight repos, one relentless factory pipeline</div>
+      <div class="section-body">The top repos by PR count this week were kotlinz/kotlinz (138 PRs), cycle-cropper and cycle-pusher (106 each), terminal_image (104), circleci-tools/CircleCI (98), irasutoya-tools/irasutoya (94), bitflyer-tools/bitflyer (92), and color-hash.kt (79). The factory pattern is consistent across all of them: implement branches, revise branches, documentation, tests, and tooling all flowing through a structured pipeline. The diversity of languages — Kotlin, Ruby, TypeScript, Rust — makes the volume even more striking.</div>
+  
+  
+  
+      <div class="repo-bars">
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">kotlinz/kotlinz</span>
+            <span class="repo-bar-value">138 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/cycle-cropper</span>
+            <span class="repo-bar-value">106 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:77%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/cycle-pusher</span>
+            <span class="repo-bar-value">106 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:77%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/terminal_image</span>
+            <span class="repo-bar-value">104 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:75%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">circleci-tools/CircleCI</span>
+            <span class="repo-bar-value">98 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:71%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">irasutoya-tools/irasutoya</span>
+            <span class="repo-bar-value">94 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:68%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">bitflyer-tools/bitflyer</span>
+            <span class="repo-bar-value">92 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:67%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/color-hash.kt</span>
+            <span class="repo-bar-value">79 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:57%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">tolva-dev/tolva</span>
+            <span class="repo-bar-value">55 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:40%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/splashboard</span>
+            <span class="repo-bar-value">9 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:7%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/mdts</span>
+            <span class="repo-bar-value">9 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:7%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">deariary/github-weekly-reporter</span>
+            <span class="repo-bar-value">7 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:5%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">circleci-tools/Norimaki</span>
+            <span class="repo-bar-value">4 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:3%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">bitflyer-tools/DroidFlyer</span>
+            <span class="repo-bar-value">4 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:3%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/kobito</span>
+            <span class="repo-bar-value">4 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:3%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/oss-issue-opener</span>
+            <span class="repo-bar-value">2 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">bitflyer-tools/cycle-flyer</span>
+            <span class="repo-bar-value">2 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/gitlogue</span>
+            <span class="repo-bar-value">2 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/gittype</span>
+            <span class="repo-bar-value">2 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">circleci-tools/circleci-cli</span>
+            <span class="repo-bar-value">1 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/tapline</span>
+            <span class="repo-bar-value">1 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/lintric</span>
+            <span class="repo-bar-value">1 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+        <div class="repo-bar-item">
+          <div class="repo-bar-header">
+            <span class="repo-bar-label">unhappychoice/slack_channel_stats</span>
+            <span class="repo-bar-value">1 PRs</span>
+          </div>
+          <div class="repo-bar-track">
+            <div class="repo-bar-fill" style="width:1%"></div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">active repos</span> <span class="chip-value chip-default">8 primary</span></span>
+        <span class="chip"><span class="chip-label">top repo</span> <span class="chip-value chip-default">kotlinz 138 PRs</span></span>
+        <span class="chip"><span class="chip-label">total PRs merged</span> <span class="chip-value chip-green">854</span></span>
+        <span class="chip"><span class="chip-label">lines added</span> <span class="chip-value chip-default">+72,395</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">deep-dive</div>
+      <div class="section-heading">kotlinz: functional programming library hardening</div>
+      <div class="section-body">The <code>kotlinz</code> repo received a wave of stack-safety fixes across its parser, LazyList, LogicT, and FreeT implementations — the kind of fixes that prevent JVM stack overflows in deeply recursive functional programs. Alongside those, new features landed: dictionary-backed WriterT effect instances, semigroup dictionaries in Foldable1 reductions, and lens generation for Kotlin data classes via <code>feat(optics): generate lenses for Kotlin data classes</code>. The CI also got tighter with Maven version verification against release tags and JitPack build validation on version tags.</div>
+  
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">repo</span> <span class="chip-value chip-default">kotlinz/kotlinz</span></span>
+        <span class="chip"><span class="chip-label">PRs merged</span> <span class="chip-value chip-default">138</span></span>
+        <span class="chip"><span class="chip-label">highlight</span> <span class="chip-value chip-green">optics lens generation</span></span>
+        <span class="chip"><span class="chip-label">focus</span> <span class="chip-value chip-default">stack-safety + perf</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">activity-pattern</div>
+      <div class="section-heading">Sustained high output with a mid-week crescendo</div>
+      <div class="section-body">Commit volume was remarkably consistent across the week, with no true rest day: Monday 348, Tuesday 449, Wednesday 347, Thursday 550, Friday 594, Saturday 296, Sunday 571. The dip on Saturday is the only real breather, and even then 296 commits is a full working day for most developers. The dual peaks on Friday and Sunday suggest the factory pipeline was running batch jobs across the weekend. With 80 reviews also in the mix, this wasn't purely automated — there was real human judgment being applied throughout.</div>
+  
+      <div class="mini-heatmap">
+        <div class="mh-day">
+          <div class="mh-block mh-level-3">348</div>
+          <div class="mh-label">Mon</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-4">449</div>
+          <div class="mh-label">Tue</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-3">347</div>
+          <div class="mh-label">Wed</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-4">550</div>
+          <div class="mh-label">Thu</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-4">594</div>
+          <div class="mh-label">Fri</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-2">296</div>
+          <div class="mh-label">Sat</div>
+        </div>
+        <div class="mh-day">
+          <div class="mh-block mh-level-4">571</div>
+          <div class="mh-label">Sun</div>
+        </div>
+      </div>
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">peak day</span> <span class="chip-value chip-green">Fri 594</span></span>
+        <span class="chip"><span class="chip-label">lowest day</span> <span class="chip-value chip-default">Sat 296</span></span>
+        <span class="chip"><span class="chip-label">total commits</span> <span class="chip-value chip-default">2,318</span></span>
+        <span class="chip"><span class="chip-label">reviews</span> <span class="chip-value chip-default">80</span></span>
+      </div>
+    </div>
+    <div class="section-summary">
+      <div class="section-type">tech-debt</div>
+      <div class="section-heading">CI hygiene sweep: credentials, linting, and SDK prerequisites</div>
+      <div class="section-body">A quieter but important theme this week was CI hardening across the board. Checkout credential persistence was disabled in workflows across circleci-tools/CircleCI, irasutoya-tools/irasutoya, bitflyer-tools/bitflyer, and terminal_image. Android SDK prerequisites (Platform 35, Build-Tools 36.0.0) were enforced in color-hash.kt before Gradle runs. RuboCop lint was added to RSpec specs in terminal_image, and GitHub Actions workflows got actionlint enforcement in irasutoya and tolva. The Dependabot TypeScript exclusions for 4.1.4 and 4.2.2 were cleaned up in cycle-pusher now that TypeScript 7 is required.</div>
+  
+  
+  
+  
+      <div class="data-chips">
+        <span class="chip"><span class="chip-label">repos hardened</span> <span class="chip-value chip-default">6+</span></span>
+        <span class="chip"><span class="chip-label">notable</span> <span class="chip-value chip-default">Android SDK prereq check</span></span>
+        <span class="chip"><span class="chip-label">cleanup</span> <span class="chip-value chip-default">Dependabot TS exclusions</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="section-group">
+    <div class="section-group-header">
+      <h2 class="section-group-title">Highlights</h2>
+      <div class="section-group-line"></div>
+      <span class="section-group-count">5 items</span>
+    </div>
+  
+    <div class="highlight-grid">
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/unhappychoice/terminal_image/pull/833" target="_blank" rel="noopener nofollow">refactor: delegate preview preparation and rendering to backends</a></div>
+      <div class="highlight-meta">unhappychoice/terminal_image · merged Dec 2026 · +245 -165 · 11 files</div>
+      <div class="highlight-body">This was the structural keystone for the terminal_image performance sprint — unifying the backend selection and preparation path for both <code>show</code> and <code>encode</code> commands, letting each backend own its dimension probing and sizing arguments. Without this refactor, the scanline streaming and lazy allocation improvements that followed wouldn't have had a clean foundation to land on.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/circleci-tools/CircleCI/pull/892" target="_blank" rel="noopener nofollow">fix: restore async JSON encoding for legacy clients</a></div>
+      <div class="highlight-meta">circleci-tools/CircleCI · merged Dec 2026 · +26 -9 · 2 files</div>
+      <div class="highlight-body">A high-priority fix that replaced an unresolved <code>withAsyncRequestEncoding()</code> call with the shared request-body interceptor for all async API clients including V1 and V1.1. The regression tests added here — verifying that a JSON encoding failure reaches the subscriber as an IOException — are exactly the kind of defensive coverage that prevents silent data loss in async pipelines.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/circleci-tools/CircleCI/pull/890" target="_blank" rel="noopener nofollow">fix: remove Slack webhook credential from project fixtures</a></div>
+      <div class="highlight-meta">circleci-tools/CircleCI · merged Dec 2026 · +7 -7 · 3 files</div>
+      <div class="highlight-body">A security-sensitive cleanup that replaced a real Slack incoming webhook URL in tracked legacy project fixtures with a safe placeholder. Small diff, high importance — credentials in test fixtures are a classic secret-scanning failure mode.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/unhappychoice/color-hash.kt/pull/519" target="_blank" rel="noopener nofollow">fix: check Kotlin stdlib in each runtime variant</a></div>
+      <div class="highlight-meta">unhappychoice/color-hash.kt · merged Dec 2026 · +57 -19 · 3 files</div>
+      <div class="highlight-body">This fix enforces that every non-documentation <code>java-runtime</code> variant declares the Kotlin stdlib dependency, reporting the variant name when it's missing. It's the kind of build correctness check that catches subtle dependency omissions that only surface in specific runtime configurations — and it's documented in CONTRIBUTING.md so contributors know what's expected.</div>
+    </div>
+    <div class="highlight-card">
+      <span class="highlight-badge highlight-pr">pr</span>
+      <div class="highlight-title"><a href="https://github.com/unhappychoice/cycle-cropper/pull/425" target="_blank" rel="noopener nofollow">ci: generate release notes for tagged npm packages</a></div>
+      <div class="highlight-meta">unhappychoice/cycle-cropper · merged Dec 2026 · +19 -2 · 2 files</div>
+      <div class="highlight-body">Wired up automatic Markdown release note generation for tag-triggered npm package builds, uploading notes alongside the tarball artifact. A small change that meaningfully improves the release story for downstream consumers of the package.</div>
+    </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<div class="share-bar">
+  <span class="share-label">Share</span>
+  <a href="https://x.com/intent/tweet?url=https://unhappychoice.github.io/weekly-report/2026/W50/&text=876%20PRs%20merged%20across%208%20repos%20in%20a%20single%20week%20of%20factory-driven%20chaos&hashtags=GHWeeklyReporter" target="_blank" rel="noopener nofollow" class="share-btn share-x" aria-label="Share on X">𝕏</a>
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://unhappychoice.github.io/weekly-report/2026/W50/" target="_blank" rel="noopener nofollow" class="share-btn share-linkedin" aria-label="Share on LinkedIn">in</a>
+  <a href="https://bsky.app/intent/compose?text=876%20PRs%20merged%20across%208%20repos%20in%20a%20single%20week%20of%20factory-driven%20chaos%20https://unhappychoice.github.io/weekly-report/2026/W50/%20%23GHWeeklyReporter" target="_blank" rel="noopener nofollow" class="share-btn share-bsky" aria-label="Share on Bluesky">🦋</a>
+</div>
+
+<nav class="week-nav" aria-label="Week navigation">
+  <a href="../../2026/W49/" class="week-nav-link">&larr; Previous week</a>
+  <span></span>
+</nav>
+
+
+<footer class="footer">
+  <div class="theme-toggle-row">
+    <button class="theme-toggle" type="button" aria-label="Toggle theme">&#9790;&#65038; Dark</button>
+  </div>
+  Powered by <a href="https://deariary.com?utm_source=github-weekly-reporter&utm_medium=footer" target="_blank" rel="noopener">deariary</a>
+  &nbsp;&middot;&nbsp;
+  Generated with <a href="https://github.com/deariary/github-weekly-reporter" target="_blank" rel="noopener">github-weekly-reporter</a>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector(".theme-toggle");
+  if(!btn)return;
+  function current(){
+    return document.documentElement.getAttribute("data-theme")
+      || (matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");
+  }
+  function update(){btn.textContent=current()==="dark"?"\u2600\uFE0E Light":"\u263D\uFE0E Dark";}
+  update();
+  btn.addEventListener("click",function(){
+    var next=current()==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    localStorage.setItem("theme",next);
+    update();
+  });
+})();
+</script>
+</body>
+</html>

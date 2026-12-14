@@ -14,6 +14,24 @@
       <height>630</height>
     </image>
     <item>
+      <title>876 PRs merged across 8 repos in a single week of factory-driven chaos</title>
+      <link>https://unhappychoice.github.io/weekly-report/2026/W50/</link>
+      <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W50/</guid>
+      <description>From Pusher channel isolation fixes to PNG scanline perf wins, unhappychoice&apos;s automated factory pipeline ran at full throttle across Kotlin, Ruby, and TypeScript.
+
+This week was defined by sheer volume and breadth. 2,318 commits, 876 PRs opened, 854 merged — numbers that only make sense when you understand the factory pipeline driving most of it. The week peaked on Friday (Dec 12 → 594 commits) and Thursday (571), with a brief breather on Saturday before Sunday roared back. Eight repos were actively churning, spanning Kotlin functional programming, Ruby image rendering, TypeScript reactive cropping, and a CircleCI API client.
+
+The most technically interesting thread ran through `unhappychoice/cycle-pusher`, where a relentless series of fixes tackled real edge cases in Pusher SDK behavior: isolating presence roster resets from public observers, bounding deferred send-error queues, preventing recursive invalid-event failure callbacks, and redacting credentials from debug logs. These weren&apos;t cosmetic — they&apos;re the kind of fixes that come from actually stress-testing a real-time SDK. Meanwhile, `unhappychoice/terminal_image` saw a parallel push on PNG rendering performance: streaming non-interlaced rows one scanline at a time, skipping Sub-row reconstruction for unused rows, and lazily allocating unfilter scratch space.
+
+Cross-cutting all of this was a CI hygiene campaign: credential persistence disabled across a dozen workflows, Android SDK prerequisites enforced before Gradle runs, RuboCop lint added to RSpec specs, and release note generation wired up for npm packages. The factory generates the PRs, but the patterns in what gets fixed reveal a developer who cares deeply about correctness at the edges.
+
+
+Commits: 2318, PRs: 876, Reviews: 80</description>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <enclosure url="https://unhappychoice.github.io/weekly-report/2026/W50/og.png" type="image/png" length="0" />
+      <media:content url="https://unhappychoice.github.io/weekly-report/2026/W50/og.png" medium="image" type="image/png" width="1200" height="630" />
+    </item>
+    <item>
       <title>tolva-dev/tolva&apos;s managed temp root, web sidebar overhaul, and CI log-aware repair agent</title>
       <link>https://unhappychoice.github.io/weekly-report/2026/W49/</link>
       <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W49/</guid>
