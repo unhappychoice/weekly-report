@@ -1,0 +1,206 @@
+title: 876 PRs merged across 8 repos in a single week of factory-driven chaos
+subtitle: From Pusher channel isolation fixes to PNG scanline perf wins, unhappychoice's automated factory pipeline ran
+  at full throttle across Kotlin, Ruby, and TypeScript.
+overview: >
+  This week was defined by sheer volume and breadth. 2,318 commits, 876 PRs opened, 854 merged — numbers that only make
+  sense when you understand the factory pipeline driving most of it. The week peaked on Friday (Dec 12 → 594 commits)
+  and Thursday (571), with a brief breather on Saturday before Sunday roared back. Eight repos were actively churning,
+  spanning Kotlin functional programming, Ruby image rendering, TypeScript reactive cropping, and a CircleCI API client.
+
+
+  The most technically interesting thread ran through `unhappychoice/cycle-pusher`, where a relentless series of fixes
+  tackled real edge cases in Pusher SDK behavior: isolating presence roster resets from public observers, bounding
+  deferred send-error queues, preventing recursive invalid-event failure callbacks, and redacting credentials from debug
+  logs. These weren't cosmetic — they're the kind of fixes that come from actually stress-testing a real-time SDK.
+  Meanwhile, `unhappychoice/terminal_image` saw a parallel push on PNG rendering performance: streaming non-interlaced
+  rows one scanline at a time, skipping Sub-row reconstruction for unused rows, and lazily allocating unfilter scratch
+  space.
+
+
+  Cross-cutting all of this was a CI hygiene campaign: credential persistence disabled across a dozen workflows, Android
+  SDK prerequisites enforced before Gradle runs, RuboCop lint added to RSpec specs, and release note generation wired up
+  for npm packages. The factory generates the PRs, but the patterns in what gets fixed reveal a developer who cares
+  deeply about correctness at the edges.
+summaries:
+  - type: deep-dive
+    heading: Pusher SDK edge cases, one fix at a time
+    body: "The `cycle-pusher` commit log reads like a stress-test report: bounding the deferred send-error queue, isolating
+      presence sender metadata between selectors, scoping acknowledgement timeout cleanup to the expired attempt,
+      preventing recursive invalid-event failure callbacks, and redacting subscription credentials from debug logs. Each
+      fix is small and surgical, but together they paint a picture of a real-time SDK being hardened against every
+      observable failure mode. The feat that ties it together — `feat: expose per-channel subscription state` — suggests
+      this hardening work is building toward a more observable, debuggable public API."
+    chips:
+      - label: repo
+        value: cycle-pusher
+        color: default
+      - label: PRs merged
+        value: "106"
+        color: default
+      - label: notable fix
+        value: credential redaction
+        color: default
+      - label: new feature
+        value: per-channel subscription state
+        color: green
+  - type: deep-dive
+    heading: PNG rendering performance sprint in terminal_image
+    body: "The `terminal_image` repo saw a focused performance push this week: streaming non-interlaced PNG rows one
+      scanline at a time, skipping reconstruction of unused Sub-filter rows, removing per-cell ANSI attribute array
+      allocations, assembling wide scanlines with linear copying, and allocating unfilter scratch space lazily. These
+      aren't micro-optimizations for fun — they directly reduce memory pressure and latency when rendering large images
+      in a terminal, which matters a lot for the user-facing CLI. The refactor to delegate preview preparation and
+      rendering to backends (`+245 -165` across 11 files) set the structural foundation for all of it."
+    chips:
+      - label: repo
+        value: terminal_image
+        color: default
+      - label: PRs merged
+        value: "104"
+        color: default
+      - label: key refactor
+        value: +245 -165 · 11 files
+        color: default
+      - label: focus
+        value: PNG perf + memory
+        color: green
+  - type: repo-summary
+    heading: Eight repos, one relentless factory pipeline
+    body: "The top repos by PR count this week were kotlinz/kotlinz (138 PRs), cycle-cropper and cycle-pusher (106 each),
+      terminal_image (104), circleci-tools/CircleCI (98), irasutoya-tools/irasutoya (94), bitflyer-tools/bitflyer (92),
+      and color-hash.kt (79). The factory pattern is consistent across all of them: implement branches, revise branches,
+      documentation, tests, and tooling all flowing through a structured pipeline. The diversity of languages — Kotlin,
+      Ruby, TypeScript, Rust — makes the volume even more striking."
+    chips:
+      - label: active repos
+        value: 8 primary
+        color: default
+      - label: top repo
+        value: kotlinz 138 PRs
+        color: default
+      - label: total PRs merged
+        value: "854"
+        color: green
+      - label: lines added
+        value: +72,395
+        color: default
+  - type: deep-dive
+    heading: "kotlinz: functional programming library hardening"
+    body: "The `kotlinz` repo received a wave of stack-safety fixes across its parser, LazyList, LogicT, and FreeT
+      implementations — the kind of fixes that prevent JVM stack overflows in deeply recursive functional programs.
+      Alongside those, new features landed: dictionary-backed WriterT effect instances, semigroup dictionaries in
+      Foldable1 reductions, and lens generation for Kotlin data classes via `feat(optics): generate lenses for Kotlin
+      data classes`. The CI also got tighter with Maven version verification against release tags and JitPack build
+      validation on version tags."
+    chips:
+      - label: repo
+        value: kotlinz/kotlinz
+        color: default
+      - label: PRs merged
+        value: "138"
+        color: default
+      - label: highlight
+        value: optics lens generation
+        color: green
+      - label: focus
+        value: stack-safety + perf
+        color: default
+  - type: activity-pattern
+    heading: Sustained high output with a mid-week crescendo
+    body: "Commit volume was remarkably consistent across the week, with no true rest day: Monday 348, Tuesday 449,
+      Wednesday 347, Thursday 550, Friday 594, Saturday 296, Sunday 571. The dip on Saturday is the only real breather,
+      and even then 296 commits is a full working day for most developers. The dual peaks on Friday and Sunday suggest
+      the factory pipeline was running batch jobs across the weekend. With 80 reviews also in the mix, this wasn't
+      purely automated — there was real human judgment being applied throughout."
+    chips:
+      - label: peak day
+        value: Fri 594
+        color: green
+      - label: lowest day
+        value: Sat 296
+        color: default
+      - label: total commits
+        value: 2,318
+        color: default
+      - label: reviews
+        value: "80"
+        color: default
+  - type: tech-debt
+    heading: "CI hygiene sweep: credentials, linting, and SDK prerequisites"
+    body: A quieter but important theme this week was CI hardening across the board. Checkout credential persistence was
+      disabled in workflows across circleci-tools/CircleCI, irasutoya-tools/irasutoya, bitflyer-tools/bitflyer, and
+      terminal_image. Android SDK prerequisites (Platform 35, Build-Tools 36.0.0) were enforced in color-hash.kt before
+      Gradle runs. RuboCop lint was added to RSpec specs in terminal_image, and GitHub Actions workflows got actionlint
+      enforcement in irasutoya and tolva. The Dependabot TypeScript exclusions for 4.1.4 and 4.2.2 were cleaned up in
+      cycle-pusher now that TypeScript 7 is required.
+    chips:
+      - label: repos hardened
+        value: 6+
+        color: default
+      - label: notable
+        value: Android SDK prereq check
+        color: default
+      - label: cleanup
+        value: Dependabot TS exclusions
+        color: default
+highlights:
+  - type: pr
+    title: "refactor: delegate preview preparation and rendering to backends"
+    repo: unhappychoice/terminal_image
+    meta: merged Dec 2026 · +245 -165 · 11 files
+    body: This was the structural keystone for the terminal_image performance sprint — unifying the backend selection and
+      preparation path for both `show` and `encode` commands, letting each backend own its dimension probing and sizing
+      arguments. Without this refactor, the scanline streaming and lazy allocation improvements that followed wouldn't
+      have had a clean foundation to land on.
+    url: https://github.com/unhappychoice/terminal_image/pull/833
+  - type: pr
+    title: "fix: restore async JSON encoding for legacy clients"
+    repo: circleci-tools/CircleCI
+    meta: merged Dec 2026 · +26 -9 · 2 files
+    body: A high-priority fix that replaced an unresolved `withAsyncRequestEncoding()` call with the shared request-body
+      interceptor for all async API clients including V1 and V1.1. The regression tests added here — verifying that a
+      JSON encoding failure reaches the subscriber as an IOException — are exactly the kind of defensive coverage that
+      prevents silent data loss in async pipelines.
+    url: https://github.com/circleci-tools/CircleCI/pull/892
+  - type: pr
+    title: "fix: remove Slack webhook credential from project fixtures"
+    repo: circleci-tools/CircleCI
+    meta: merged Dec 2026 · +7 -7 · 3 files
+    body: A security-sensitive cleanup that replaced a real Slack incoming webhook URL in tracked legacy project fixtures
+      with a safe placeholder. Small diff, high importance — credentials in test fixtures are a classic secret-scanning
+      failure mode.
+    url: https://github.com/circleci-tools/CircleCI/pull/890
+  - type: pr
+    title: "fix: check Kotlin stdlib in each runtime variant"
+    repo: unhappychoice/color-hash.kt
+    meta: merged Dec 2026 · +57 -19 · 3 files
+    body: This fix enforces that every non-documentation `java-runtime` variant declares the Kotlin stdlib dependency,
+      reporting the variant name when it's missing. It's the kind of build correctness check that catches subtle
+      dependency omissions that only surface in specific runtime configurations — and it's documented in CONTRIBUTING.md
+      so contributors know what's expected.
+    url: https://github.com/unhappychoice/color-hash.kt/pull/519
+  - type: pr
+    title: "ci: generate release notes for tagged npm packages"
+    repo: unhappychoice/cycle-cropper
+    meta: merged Dec 2026 · +19 -2 · 2 files
+    body: Wired up automatic Markdown release note generation for tag-triggered npm package builds, uploading notes
+      alongside the tarball artifact. A small change that meaningfully improves the release story for downstream
+      consumers of the package.
+    url: https://github.com/unhappychoice/cycle-cropper/pull/425
+ticker:
+  - label: BREAKING NEWS
+    text: "@unhappychoice merges 854 PRs in 7 days. Scientists baffled."
+  - label: KEYBOARD MELTING
+    text: "@unhappychoice drops 2,318 commits in a week. Fire department on standby."
+  - label: CREDENTIAL CRISIS
+    text: "@unhappychoice yanks Slack webhook URL from fixtures. Disaster narrowly averted."
+  - label: STACK UNSAFE
+    text: "@unhappychoice makes Kotlin parser stack-safe. JVM breathes sigh of relief."
+  - label: TERMINAL THREAT
+    text: "@unhappychoice streams PNG scanlines one row at a time. Memory usage weeps."
+  - label: SOURCES SAY
+    text: "@unhappychoice disabled credential persistence in 6 CI workflows before lunch."
+  - label: UNPRECEDENTED
+    text: "@unhappychoice exposes per-channel Pusher subscription state. Observers stunned."
+  - label: DEVELOPING
+    text: "@unhappychoice adds 72,395 lines across 8 repos. Weekend had no survivors."
