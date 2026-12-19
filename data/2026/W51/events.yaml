@@ -3542,3 +3542,2120 @@
     action: closed
     number: 1038
     title: Preserve the input position during Kitty backend detection
+- id: "30650100229"
+  type: CreateEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:59:35Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30649812501"
+  type: DeleteEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:55:03Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30649811957"
+  type: DeleteEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:55:03Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30649752475"
+  type: DeleteEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:54:01Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30649751683"
+  type: PushEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:54:01Z
+  payload:
+    kind: push
+    ref: refs/heads/master
+    commits: []
+- id: "30649017518"
+  type: PushEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:45:04Z
+  payload:
+    kind: push
+    ref: refs/heads/factory/implement-67254d9d
+    commits: []
+- id: "30648517670"
+  type: CreateEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:37:21Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30648347896"
+  type: CreateEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:35:06Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30648254917"
+  type: CreateEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:33:58Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30644997920"
+  type: DeleteEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T00:55:34Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30643660395"
+  type: CreateEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T00:40:24Z
+  payload:
+    kind: generic
+    action: ""
+- id: "30643296280"
+  type: CreateEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T00:36:02Z
+  payload:
+    kind: generic
+    action: ""
+- id: "24071231351"
+  type: IssueCommentEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:46:13Z
+  payload:
+    kind: generic
+    action: created
+- id: "24071230698"
+  type: IssueCommentEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:46:12Z
+  payload:
+    kind: generic
+    action: created
+- id: "24071230129"
+  type: IssueCommentEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:46:11Z
+  payload:
+    kind: generic
+    action: created
+- id: "24070657945"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:35:04Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 1141
+    prTitle: ""
+    state: approved
+- id: "24070605942"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:34:01Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 1140
+    prTitle: ""
+    state: approved
+- id: "24070552539"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:32:58Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 1145
+    prTitle: ""
+    state: approved
+- id: "24070496000"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:31:55Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 1143
+    prTitle: ""
+    state: approved
+- id: "24070441640"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/mdts
+  createdAt: 2026-12-19T11:30:50Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 1144
+    prTitle: ""
+    state: approved
+- id: "24070413168"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/kobito
+  createdAt: 2026-12-19T11:30:17Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 87
+    prTitle: ""
+    state: approved
+- id: "24070408439"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/slack_channel_stats
+  createdAt: 2026-12-19T11:30:11Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 243
+    prTitle: ""
+    state: approved
+- id: "24070408393"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/kobito
+  createdAt: 2026-12-19T11:30:11Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 86
+    prTitle: ""
+    state: approved
+- id: "24070404705"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/gittype
+  createdAt: 2026-12-19T11:30:07Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 562
+    prTitle: ""
+    state: approved
+- id: "24070404457"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/blog
+  createdAt: 2026-12-19T11:30:07Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 805
+    prTitle: ""
+    state: approved
+- id: "24070404312"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/kobito
+  createdAt: 2026-12-19T11:30:07Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 85
+    prTitle: ""
+    state: approved
+- id: "24070403986"
+  type: PullRequestReviewEvent
+  repo: unhappychoice/slack_channel_stats
+  createdAt: 2026-12-19T11:30:06Z
+  payload:
+    kind: review
+    action: created
+    prNumber: 242
+    prTitle: ""
+    state: approved
+- id: "24060874375"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T08:14:59Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1030
+    title: ""
+- id: "24060739129"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T08:07:11Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1030
+    title: ""
+- id: "24060401203"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T08:05:11Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1030
+    title: ""
+- id: "24060213500"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:53:32Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1030
+    title: ""
+- id: "24060213286"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:53:32Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1030
+    title: ""
+- id: "24044310145"
+  type: IssuesEvent
+  repo: unhappychoice/oss-issue-opener
+  createdAt: 2026-12-19T02:47:21Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 860
+    title: "[CI Failure] unhappychoice/weekly-report"
+- id: "24044309969"
+  type: IssuesEvent
+  repo: unhappychoice/oss-issue-opener
+  createdAt: 2026-12-19T02:47:21Z
+  payload:
+    kind: issues
+    action: opened
+    number: 860
+    title: "[CI Failure] unhappychoice/weekly-report"
+- id: "24043662512"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:32:28Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1027
+    title: ""
+- id: "24043662485"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:32:28Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1027
+    title: ""
+- id: "24043522561"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:28:49Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1027
+    title: ""
+- id: "24043175921"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:25:55Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1027
+    title: ""
+- id: "24043050299"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T02:23:32Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1446
+    title: ""
+- id: "24042961063"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:18:22Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1027
+    title: ""
+- id: "24042946193"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T02:16:53Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 433
+    title: ""
+- id: "24042684295"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T02:16:51Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 433
+    title: ""
+- id: "24042634728"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:15:56Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1027
+    title: ""
+- id: "24042533372"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T02:14:09Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 556
+    title: ""
+- id: "24042529274"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T02:14:05Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 557
+    title: ""
+- id: "24042429534"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:08:21Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1027
+    title: ""
+- id: "24042398086"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T02:00:35Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 634
+    title: ""
+- id: "24042398056"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T02:00:35Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 634
+    title: ""
+- id: "24042068915"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:05:57Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1027
+    title: ""
+- id: "24041927354"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T02:03:36Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 892
+    title: ""
+- id: "24041922377"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T02:03:30Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 893
+    title: ""
+- id: "24041922121"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T02:03:30Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1445
+    title: ""
+- id: "24041921932"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T02:03:30Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1031
+    title: ""
+- id: "24041921293"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T02:03:28Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1095
+    title: ""
+- id: "24041920293"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T02:03:29Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 800
+    title: ""
+- id: "24041919849"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T02:03:28Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1272
+    title: ""
+- id: "24041821278"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:57:30Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1027
+    title: ""
+- id: "24041813623"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:55:36Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 433
+    title: ""
+- id: "24041809582"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T02:00:31Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 557
+    title: ""
+- id: "24041751077"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:59:46Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 634
+    title: ""
+- id: "24041749308"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:59:52Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1446
+    title: ""
+- id: "24041739713"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T02:00:22Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 557
+    title: ""
+- id: "24041739031"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T02:00:22Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 557
+    title: ""
+- id: "24041711670"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:59:51Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1446
+    title: ""
+- id: "24041711463"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:59:51Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1446
+    title: ""
+- id: "24041709647"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:58:54Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 800
+    title: ""
+- id: "24041701364"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:59:39Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 634
+    title: ""
+- id: "24041700971"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:59:39Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 634
+    title: ""
+- id: "24041655524"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:58:47Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 800
+    title: ""
+- id: "24041654819"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:58:47Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 800
+    title: ""
+- id: "24041585438"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:56:38Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 893
+    title: ""
+- id: "24041584484"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:56:05Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1031
+    title: ""
+- id: "24041582743"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:56:47Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1272
+    title: ""
+- id: "24041547633"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:56:46Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1272
+    title: ""
+- id: "24041547238"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:56:46Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1272
+    title: ""
+- id: "24041539811"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:56:37Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 893
+    title: ""
+- id: "24041538932"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:56:37Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 893
+    title: ""
+- id: "24041512084"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:56:06Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1443
+    title: ""
+- id: "24041511519"
+  type: IssuesEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:56:08Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1436
+    title: Build order book snapshot sides without copying the level hash
+- id: "24041509033"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:56:04Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1031
+    title: ""
+- id: "24041508594"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:56:04Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1031
+    title: ""
+- id: "24041482497"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:55:34Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 433
+    title: ""
+- id: "24041467842"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:55:16Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1027
+    title: ""
+- id: "24041456265"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:55:06Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 554
+    title: ""
+- id: "24041455549"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:55:07Z
+  payload:
+    kind: issues
+    action: closed
+    number: 546
+    title: Avoid copying oversized JPEG chunks when a split header rules out EXIF correction
+- id: "24041451911"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:55:01Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1028
+    title: ""
+- id: "24041451162"
+  type: IssuesEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:55:02Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1020
+    title: Avoid scanning executor queues for tasks that have already started or been rejected
+- id: "24041451117"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:55:00Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 553
+    title: ""
+- id: "24041451046"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:55:00Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 799
+    title: ""
+- id: "24041450292"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:55:00Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1271
+    title: ""
+- id: "24041450160"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:55:01Z
+  payload:
+    kind: issues
+    action: closed
+    number: 547
+    title: Reuse the jsdom test harness across peer compatibility checks
+- id: "24041445333"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:45:54Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 798
+    title: ""
+- id: "24041445328"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:42:45Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1444
+    title: ""
+- id: "24041445155"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:45:54Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 798
+    title: ""
+- id: "24041445077"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:45:54Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 555
+    title: ""
+- id: "24041445066"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:42:45Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1444
+    title: ""
+- id: "24041444943"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:45:54Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 555
+    title: ""
+- id: "24041441731"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:53:21Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1445
+    title: ""
+- id: "24041397743"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:54:01Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 633
+    title: ""
+- id: "24041396022"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:54:00Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 797
+    title: ""
+- id: "24041395165"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:54:01Z
+  payload:
+    kind: issues
+    action: closed
+    number: 790
+    title: Skip subscription-state notification work for channels without state observers
+- id: "24041387251"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:41:36Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1270
+    title: ""
+- id: "24041387150"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:42:51Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 891
+    title: ""
+- id: "24041387082"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:43:50Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1029
+    title: ""
+- id: "24041387046"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:41:36Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1270
+    title: ""
+- id: "24041387037"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:47:00Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1094
+    title: ""
+- id: "24041387016"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:42:51Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 891
+    title: ""
+- id: "24041386925"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:47:00Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1094
+    title: ""
+- id: "24041386869"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:43:50Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1029
+    title: ""
+- id: "24041358853"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:53:20Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1445
+    title: ""
+- id: "24041358130"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:53:20Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1445
+    title: ""
+- id: "24041294847"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:50:47Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1030
+    title: ""
+- id: "24041293992"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:48:02Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1028
+    title: ""
+- id: "24041290212"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:45:07Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1443
+    title: ""
+- id: "24041235541"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:50:22Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1095
+    title: ""
+- id: "24041235068"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:50:32Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 556
+    title: ""
+- id: "24041232762"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:50:12Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 892
+    title: ""
+- id: "24041230785"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:49:45Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 799
+    title: ""
+- id: "24041213102"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:50:46Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1030
+    title: ""
+- id: "24041212366"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:50:46Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1030
+    title: ""
+- id: "24041193641"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:50:25Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 556
+    title: ""
+- id: "24041192973"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:50:25Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 556
+    title: ""
+- id: "24041183727"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:50:15Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1095
+    title: ""
+- id: "24041183127"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:50:15Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1095
+    title: ""
+- id: "24041180246"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:50:11Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 892
+    title: ""
+- id: "24041179778"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:50:11Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 892
+    title: ""
+- id: "24041149774"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:49:38Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 799
+    title: ""
+- id: "24041148961"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:49:38Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 799
+    title: ""
+- id: "24041060742"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:47:09Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1271
+    title: ""
+- id: "24041010435"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:47:08Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1271
+    title: ""
+- id: "24041009611"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:47:08Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1271
+    title: ""
+- id: "24040939616"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:45:12Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 555
+    title: ""
+- id: "24040939204"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:45:02Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 798
+    title: ""
+- id: "24040937844"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:45:40Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1094
+    title: ""
+- id: "24040922877"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:45:35Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1028
+    title: ""
+- id: "24040896935"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:45:05Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 555
+    title: ""
+- id: "24040893293"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:45:05Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1443
+    title: ""
+- id: "24040893102"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:45:05Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 555
+    title: ""
+- id: "24040883481"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:44:52Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 798
+    title: ""
+- id: "24040883435"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:44:52Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 798
+    title: ""
+- id: "24040874784"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:44:43Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1094
+    title: ""
+- id: "24040874383"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:44:43Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1094
+    title: ""
+- id: "24040811419"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:43:34Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 890
+    title: ""
+- id: "24040809839"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:43:35Z
+  payload:
+    kind: issues
+    action: closed
+    number: 878
+    title: Collect ListK.mapFilter results without singleton lists
+- id: "24040805711"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:43:28Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 888
+    title: ""
+- id: "24040804600"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:43:29Z
+  payload:
+    kind: issues
+    action: closed
+    number: 876
+    title: Avoid temporary collections while iterating Chain nodes
+- id: "24040800768"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:43:23Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 889
+    title: ""
+- id: "24040799717"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:43:24Z
+  payload:
+    kind: issues
+    action: closed
+    number: 877
+    title: Fuse mapping and flattening in NonEmptyList.bind
+- id: "24040767700"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:41:40Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 891
+    title: ""
+- id: "24040762577"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:41:41Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1444
+    title: ""
+- id: "24040758082"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:41:16Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1029
+    title: ""
+- id: "24040757075"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:42:06Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 633
+    title: ""
+- id: "24040700251"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:41:41Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1444
+    title: ""
+- id: "24040699776"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:41:41Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1444
+    title: ""
+- id: "24040698956"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:41:39Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 891
+    title: ""
+- id: "24040698304"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:41:39Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 891
+    title: ""
+- id: "24040695524"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:40:23Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1270
+    title: ""
+- id: "24040682681"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:39:04Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1028
+    title: ""
+- id: "24040682633"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:39:04Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1028
+    title: ""
+- id: "24040676683"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:41:15Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1029
+    title: ""
+- id: "24040676324"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:41:15Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 633
+    title: ""
+- id: "24040676126"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:41:15Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1029
+    title: ""
+- id: "24040675788"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:41:15Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 633
+    title: ""
+- id: "24040626994"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:40:22Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1270
+    title: ""
+- id: "24040626474"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:40:22Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1270
+    title: ""
+- id: "24040598046"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:59Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 554
+    title: ""
+- id: "24040590061"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:58Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 553
+    title: ""
+- id: "24040547561"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:39:00Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 546
+    title: Avoid copying oversized JPEG chunks when a split header rules out EXIF correction
+- id: "24040546806"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:59Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 546
+    title: Avoid copying oversized JPEG chunks when a split header rules out EXIF correction
+- id: "24040541528"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:52Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 554
+    title: ""
+- id: "24040541027"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:52Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 554
+    title: ""
+- id: "24040518814"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:37:38Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 797
+    title: ""
+- id: "24040501812"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:13Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 547
+    title: Reuse the jsdom test harness across peer compatibility checks
+- id: "24040501593"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:12Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 547
+    title: Reuse the jsdom test harness across peer compatibility checks
+- id: "24040495818"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:05Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 553
+    title: ""
+- id: "24040495206"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:38:05Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 553
+    title: ""
+- id: "24040457822"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:37:29Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 790
+    title: Skip subscription-state notification work for channels without state observers
+- id: "24040457723"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:37:29Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 790
+    title: Skip subscription-state notification work for channels without state observers
+- id: "24040454894"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:36:01Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1028
+    title: ""
+- id: "24040452733"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:37:23Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 797
+    title: ""
+- id: "24040452067"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-pusher
+  createdAt: 2026-12-19T01:37:23Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 797
+    title: ""
+- id: "24040392269"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:35:09Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 890
+    title: ""
+- id: "24040373928"
+  type: IssuesEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:36:07Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 1020
+    title: Avoid scanning executor queues for tasks that have already started or been rejected
+- id: "24040373737"
+  type: IssuesEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:36:07Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 1020
+    title: Avoid scanning executor queues for tasks that have already started or been rejected
+- id: "24040373128"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:36:04Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1269
+    title: ""
+- id: "24040372331"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:36:04Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 632
+    title: ""
+- id: "24040372156"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:36:04Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1442
+    title: ""
+- id: "24040372109"
+  type: IssuesEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:36:05Z
+  payload:
+    kind: issues
+    action: closed
+    number: 624
+    title: Reuse the prepared RGB snapshot when all swatches are distinct
+- id: "24040372108"
+  type: IssuesEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:36:05Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1261
+    title: Batch predictable zero residuals in Average-filtered indexed PNG rows
+- id: "24040372039"
+  type: IssuesEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:36:05Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1435
+    title: Reuse exact conversions for consecutive equal OHLCV decimal strings
+- id: "24040371657"
+  type: IssuesEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:36:04Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1086
+    title: Copy contiguous unscaled Adam7 rows in bulk
+- id: "24040371024"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:36:03Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1091
+    title: ""
+- id: "24040368719"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:36:00Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1028
+    title: ""
+- id: "24040368063"
+  type: PullRequestEvent
+  repo: circleci-tools/CircleCI
+  createdAt: 2026-12-19T01:36:00Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1028
+    title: ""
+- id: "24040365247"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:20:06Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1092
+    title: ""
+- id: "24040365203"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:20:06Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 1092
+    title: ""
+- id: "24040365170"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:10:39Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 552
+    title: ""
+- id: "24040365055"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:10:39Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 552
+    title: ""
+- id: "24040355493"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:33:29Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1443
+    title: ""
+- id: "24040355240"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:33:29Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1443
+    title: ""
+- id: "24040352523"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:48Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 889
+    title: ""
+- id: "24040350130"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:03Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 888
+    title: ""
+- id: "24040321508"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:35:15Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 878
+    title: Collect ListK.mapFilter results without singleton lists
+- id: "24040321490"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:35:15Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 878
+    title: Collect ListK.mapFilter results without singleton lists
+- id: "24040315639"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:35:08Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 890
+    title: ""
+- id: "24040314973"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:35:08Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 890
+    title: ""
+- id: "24040310002"
+  type: PullRequestEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:35:02Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 551
+    title: ""
+- id: "24040309984"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:35:02Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1441
+    title: ""
+- id: "24040309731"
+  type: IssuesEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:35:04Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1433
+    title: Encapsulate order book levels, price indexes, and caches per side
+- id: "24040309511"
+  type: IssuesEvent
+  repo: unhappychoice/cycle-cropper
+  createdAt: 2026-12-19T01:35:04Z
+  payload:
+    kind: issues
+    action: closed
+    number: 545
+    title: Share the Cropper.js image decoding fixture across DOM tests
+- id: "24040308875"
+  type: PullRequestEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:35:00Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1268
+    title: ""
+- id: "24040308128"
+  type: IssuesEvent
+  repo: irasutoya-tools/irasutoya
+  createdAt: 2026-12-19T01:35:02Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1260
+    title: Avoid allocating strings for isolated zero residuals in indexed PNGs
+- id: "24040307625"
+  type: IssuesEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:35:02Z
+  payload:
+    kind: issues
+    action: closed
+    number: 623
+    title: Reuse rendered RGB channels across ColorHash conversions
+- id: "24040307312"
+  type: PullRequestEvent
+  repo: unhappychoice/color-hash.kt
+  createdAt: 2026-12-19T01:35:00Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 631
+    title: ""
+- id: "24040300902"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:11:36Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 887
+    title: ""
+- id: "24040300545"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:11:36Z
+  payload:
+    kind: pull_request
+    action: unlabeled
+    number: 887
+    title: ""
+- id: "24040300284"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:55Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 877
+    title: Fuse mapping and flattening in NonEmptyList.bind
+- id: "24040300234"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:55Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 877
+    title: Fuse mapping and flattening in NonEmptyList.bind
+- id: "24040293694"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:47Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 889
+    title: ""
+- id: "24040292731"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:47Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 889
+    title: ""
+- id: "24040255242"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:10Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 876
+    title: Avoid temporary collections while iterating Chain nodes
+- id: "24040255135"
+  type: IssuesEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:10Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 876
+    title: Avoid temporary collections while iterating Chain nodes
+- id: "24040248568"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:02Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 888
+    title: ""
+- id: "24040247823"
+  type: PullRequestEvent
+  repo: kotlinz/kotlinz
+  createdAt: 2026-12-19T01:34:02Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 888
+    title: ""
+- id: "24040243661"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:33:56Z
+  payload:
+    kind: pull_request
+    action: merged
+    number: 1093
+    title: ""
+- id: "24040242740"
+  type: IssuesEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:33:58Z
+  payload:
+    kind: issues
+    action: closed
+    number: 1084
+    title: Eliminate per-column allocations when building PNG Up-filter byte maps
+- id: "24040222194"
+  type: IssuesEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:33:38Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 1436
+    title: Build order book snapshot sides without copying the level hash
+- id: "24040222034"
+  type: IssuesEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:33:37Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 1436
+    title: Build order book snapshot sides without copying the level hash
+- id: "24040213913"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:33:28Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1443
+    title: ""
+- id: "24040213157"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:33:28Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1443
+    title: ""
+- id: "24039552388"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:20:50Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1442
+    title: ""
+- id: "24039486812"
+  type: IssuesEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:20:58Z
+  payload:
+    kind: issues
+    action: labeled
+    number: 1435
+    title: Reuse exact conversions for consecutive equal OHLCV decimal strings
+- id: "24039486783"
+  type: IssuesEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:20:58Z
+  payload:
+    kind: issues
+    action: unlabeled
+    number: 1435
+    title: Reuse exact conversions for consecutive equal OHLCV decimal strings
+- id: "24039479236"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:20:49Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1442
+    title: ""
+- id: "24039478675"
+  type: PullRequestEvent
+  repo: bitflyer-tools/bitflyer
+  createdAt: 2026-12-19T01:20:49Z
+  payload:
+    kind: pull_request
+    action: opened
+    number: 1442
+    title: ""
+- id: "24039438786"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:18:48Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1093
+    title: ""
+- id: "24039438546"
+  type: PullRequestEvent
+  repo: unhappychoice/terminal_image
+  createdAt: 2026-12-19T01:18:48Z
+  payload:
+    kind: pull_request
+    action: labeled
+    number: 1093
+    title: ""
