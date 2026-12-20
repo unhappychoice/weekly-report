@@ -1,0 +1,202 @@
+title: "1,666 commits across 8 repos in a single week: active-committers launches"
+subtitle: A new location-based GitHub ranking tool ships from scratch while simultaneous perf sprints hit cycle-pusher,
+  terminal_image, kotlinz, and irasutoya.
+overview: >
+  This was one of the most voluminous weeks on record: 1,666 commits, 943 PRs opened, 706 merged, and +54,113 lines
+  written across more than a dozen repositories. The week peaked hard on Tuesday with 628 commits and barely let up
+  through Friday. The sheer breadth is striking — cycle-pusher, terminal_image, kotlinz/kotlinz, irasutoya,
+  cycle-cropper, circleci-tools/CircleCI, color-hash.kt, and bitflyer-tools/bitflyer all saw sustained, substantive work
+  simultaneously.
+
+
+  The most compelling story is unhappychoice/active-committers, a brand-new project that went from zero to a fully
+  deployed GitHub Pages site in a single week. It ranks the most active GitHub users by location without yearly commit
+  limits, complete with concurrent batch syncing, adaptive rate-limit handling, per-week data files, logo, Open Graph
+  tags, and CI. Meanwhile, the established repos were deep in performance and correctness work: cycle-pusher got JSONP
+  cleanup, abandoned authorization cancellation, and queued-send deadline fixes; terminal_image received a relentless
+  stream of PNG/Adam7 allocation eliminations; and kotlinz tackled stack-safety bugs in LazyList, LogicT, and
+  FreeSelective.
+
+
+  The review queue added 12 approvals across mdts, kobito, slack_channel_stats, gittype, and blog — mostly dependency
+  bumps keeping the broader ecosystem tidy. The active-committers launch also produced a funny side-effect: commits
+  landing in a handful of external profile repos to remove now-outdated committers.top badges, a small ripple of the new
+  tool's existence propagating outward.
+summaries:
+  - type: deep-dive
+    heading: "active-committers: a new ranking tool ships in one week"
+    body: unhappychoice/active-committers went from an empty repo to a live GitHub Pages product this week. The
+      implementation covers concurrent batch workers, adaptive rate-limit exhaustion, 28-day full-window resyncs, fuzzy
+      location matching with a post-search profile check, per-week data file splits, and a full CI/Dependabot/CODEOWNERS
+      setup — all landed across roughly 25 PRs. The tagline 'Every commit counts' and the logo shipped in the same
+      sprint. It's the rare week where a side project goes end-to-end in one sitting.
+    chips:
+      - label: repo
+        value: active-committers
+        color: default
+      - label: PRs merged
+        value: ~25
+        color: green
+      - label: highlight feat
+        value: 28-day resync
+        color: default
+      - label: outcome
+        value: shipped to Pages
+        color: green
+  - type: repo-summary
+    heading: Eight repos, all firing at once
+    body: "The top eight repos by PR count — kotlinz/kotlinz (146), terminal_image (110), circleci-tools/CircleCI (109),
+      cycle-cropper (108), cycle-pusher (103), irasutoya (99), bitflyer-tools/bitflyer (94), color-hash.kt (93) — were
+      all active with substantive feature and fix work, not just dependency bumps. That's unusual: most weeks have a
+      clear primary focus, but this one spread load evenly across the entire portfolio. Dependency maintenance was
+      handled in parallel across blog, slack_channel_stats, gittype, kobito, and several Rust crates."
+    chips:
+      - label: top repo
+        value: kotlinz 146 PRs
+        color: default
+      - label: active repos
+        value: 8 major
+        color: default
+      - label: total PRs opened
+        value: "943"
+        color: default
+      - label: total PRs merged
+        value: "706"
+        color: green
+  - type: commit-summary
+    heading: 1,666 commits with a Tuesday spike of 628
+    body: "The week opened strong at 491 on Monday, exploded to 628 on Tuesday, held at 452 Wednesday and 493 Thursday, then
+      wound down through the weekend. The commit messages tell a consistent story: perf prefixes dominate (eliminating
+      per-row allocations, batching reads, skipping redundant passes), followed by fix (correctness in edge cases like
+      reentrant dispatch, stale state, and overflow), then test and ci. The factory-branch merge pattern — dozens of
+      'Merge pull request #N from owner/factory/implement-*' commits — suggests a highly automated PR pipeline running
+      in parallel."
+    chips:
+      - label: total commits
+        value: 1,666
+        color: default
+      - label: peak
+        value: Tue 628
+        color: green
+      - label: lines added
+        value: +54,113
+        color: green
+      - label: lines removed
+        value: -13,275
+        color: default
+  - type: deep-dive
+    heading: "cycle-pusher: a week of concurrency and cleanup"
+    body: "cycle-pusher had one of its most technically dense weeks: JSONP user authentication scripts now get properly
+      cleaned up on completion, failure, timeout, and disposal; abandoned channel authorizations are cancelled before
+      connection rotation; queued-send deadlines are cancelled when the transport closes; and authorization failure
+      ordering is preserved for reentrant error selectors. Several of these fixes address subtle race conditions where
+      stale state could leak across reconnects. The 'fix: coalesce concurrent encrypted channel key refreshes' and 'fix:
+      isolate presence event snapshots per selector' commits point to a thorough audit of shared mutable state across
+      the reactive pipeline."
+    chips:
+      - label: repo
+        value: cycle-pusher
+        color: default
+      - label: PRs
+        value: "103"
+        color: default
+      - label: focus
+        value: concurrency fixes
+        color: default
+      - label: notable
+        value: JSONP cleanup
+        color: default
+  - type: deep-dive
+    heading: "terminal_image and irasutoya: relentless allocation elimination"
+    body: "Both image-processing repos saw a sustained performance sprint focused on eliminating per-pixel, per-row, and
+      per-column allocations. In terminal_image: per-pixel string allocations gone from PNG downsampling, per-column
+      allocations eliminated from PNG Up-filter byte maps, Adam7 rows now copied in bulk, and ANSI RGB sequences
+      formatted without temporaries. In irasutoya: Sub-filter reconstruction skipped for single-byte indexed PNG rows,
+      zero residuals batched in Average and Sub filtered passes, and WebP metadata chunk traversal avoids temporary
+      objects. The pattern is consistent: profile a hot path, find the allocation, replace it with a reused buffer or a
+      direct calculation."
+    chips:
+      - label: terminal_image PRs
+        value: "110"
+        color: default
+      - label: irasutoya PRs
+        value: "99"
+        color: default
+      - label: theme
+        value: zero-alloc PNG/WebP
+        color: default
+  - type: activity-pattern
+    heading: Front-loaded sprint, steady tail
+    body: The first four days accounted for 2,064 of the week's 1,666 commits — a front-loaded burst that tapered into a
+      still-productive back half. Friday through Sunday averaged ~281 commits per day, which for most developers would
+      be a peak week on its own. There were no true rest days. The 12 code reviews were spread across the week and
+      concentrated on dependency-bump PRs in mdts, kobito, slack_channel_stats, gittype, and blog — a pattern suggesting
+      reviews happen opportunistically rather than in dedicated blocks.
+    chips:
+      - label: peak day
+        value: Tue 628
+        color: green
+      - label: lowest day
+        value: Sun 263
+        color: default
+      - label: reviews
+        value: 12 approvals
+        color: default
+      - label: rest days
+        value: "0"
+        color: default
+highlights:
+  - type: pr
+    title: "fix: cancel abandoned channel authorizations before rotating the connection"
+    repo: unhappychoice/cycle-pusher
+    meta: merged · +86 -7 · 3 files
+    body: "A clean fix for a subtle lifecycle bug: pending initial authorizations are now tracked per channel and cancelled
+      when the channel is no longer needed, preventing stale auth attempts from counting against the rotation
+      threshold."
+    url: https://github.com/unhappychoice/cycle-pusher/pull/727
+  - type: pr
+    title: "perf: avoid per-row string allocations for narrow indexed PNGs"
+    repo: irasutoya-tools/irasutoya
+    meta: merged · +64 -2 · 3 files
+    body: Validates consecutive unfiltered indexed PNG rows with strides up to 16 bytes directly from the inflater buffer,
+      eliminating a string allocation on every single row — a meaningful win for image-heavy workloads.
+    url: https://github.com/irasutoya-tools/irasutoya/pull/1229
+  - type: pr
+    title: "fix: preserve fenced code blocks when extracting release notes"
+    repo: unhappychoice/color-hash.kt
+    meta: merged · +51 -5 · 2 files
+    body: Release note extraction now correctly ignores heading-like lines inside backtick and tilde code fences, preventing
+      false section boundaries from truncating changelog content.
+    url: https://github.com/unhappychoice/color-hash.kt/pull/590
+  - type: pr
+    title: "feat: accept monoid dictionaries for AccumT output"
+    repo: kotlinz/kotlinz
+    meta: open · +179 -66 · 12 files
+    body: "A significant API expansion: AccumT and its instances can now use MonoidOf<W> directly, including plain String
+      accumulators, with dictionary-backed reads, sequencing, and lifting preserved through mapping and hoisting."
+    url: https://github.com/kotlinz/kotlinz/pull/759
+  - type: pr
+    title: "fix: scope workflow polling deadlines to the forwarded subscription"
+    repo: circleci-tools/CircleCI
+    meta: open · +2509 -79 · 7 files
+    body: "The largest PR of the week by line count: binds polling deadlines to the specific workflow subscription that
+      triggered waitForWorkflow, so independent subscriptions remain eligible even when a decorator reuses the same
+      workflow ID."
+    url: https://github.com/circleci-tools/CircleCI/pull/943
+ticker:
+  - label: UNPRECEDENTED
+    text: "@unhappychoice ships 1,666 commits in 7 days. Authorities baffled."
+  - label: BREAKING NEWS
+    text: "@unhappychoice builds entire GitHub ranking platform from scratch in one week"
+  - label: ALLOCATION CRISIS
+    text: "@unhappychoice declares war on per-row string allocations. PNG rows tremble."
+  - label: SOURCES SAY
+    text: "@unhappychoice opened 943 PRs this week. Merge queue reportedly weeping."
+  - label: DEVELOPING
+    text: "@unhappychoice spotted cancelling abandoned authorizations at an alarming rate"
+  - label: NO REST DAYS
+    text: "@unhappychoice logs 263 commits on Sunday. Weekends reportedly abolished."
+  - label: KEYBOARD ON FIRE
+    text: "@unhappychoice hits 628 commits on Tuesday. Tuesday has filed a complaint."
+  - label: JUST IN
+    text: "@unhappychoice removes committers.top badges from strangers' GitHub profiles"
