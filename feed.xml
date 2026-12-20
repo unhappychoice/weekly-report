@@ -14,6 +14,24 @@
       <height>630</height>
     </image>
     <item>
+      <title>1,666 commits across 8 repos in a single week: active-committers launches</title>
+      <link>https://unhappychoice.github.io/weekly-report/2026/W51/</link>
+      <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W51/</guid>
+      <description>A new location-based GitHub ranking tool ships from scratch while simultaneous perf sprints hit cycle-pusher, terminal_image, kotlinz, and irasutoya.
+
+This was one of the most voluminous weeks on record: 1,666 commits, 943 PRs opened, 706 merged, and +54,113 lines written across more than a dozen repositories. The week peaked hard on Tuesday with 628 commits and barely let up through Friday. The sheer breadth is striking — cycle-pusher, terminal_image, kotlinz/kotlinz, irasutoya, cycle-cropper, circleci-tools/CircleCI, color-hash.kt, and bitflyer-tools/bitflyer all saw sustained, substantive work simultaneously.
+
+The most compelling story is unhappychoice/active-committers, a brand-new project that went from zero to a fully deployed GitHub Pages site in a single week. It ranks the most active GitHub users by location without yearly commit limits, complete with concurrent batch syncing, adaptive rate-limit handling, per-week data files, logo, Open Graph tags, and CI. Meanwhile, the established repos were deep in performance and correctness work: cycle-pusher got JSONP cleanup, abandoned authorization cancellation, and queued-send deadline fixes; terminal_image received a relentless stream of PNG/Adam7 allocation eliminations; and kotlinz tackled stack-safety bugs in LazyList, LogicT, and FreeSelective.
+
+The review queue added 12 approvals across mdts, kobito, slack_channel_stats, gittype, and blog — mostly dependency bumps keeping the broader ecosystem tidy. The active-committers launch also produced a funny side-effect: commits landing in a handful of external profile repos to remove now-outdated committers.top badges, a small ripple of the new tool&apos;s existence propagating outward.
+
+
+Commits: 1666, PRs: 943, Reviews: 84</description>
+      <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+      <enclosure url="https://unhappychoice.github.io/weekly-report/2026/W51/og.png" type="image/png" length="0" />
+      <media:content url="https://unhappychoice.github.io/weekly-report/2026/W51/og.png" medium="image" type="image/png" width="1200" height="630" />
+    </item>
+    <item>
       <title>876 PRs merged across 8 repos in a single week of factory-driven chaos</title>
       <link>https://unhappychoice.github.io/weekly-report/2026/W50/</link>
       <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W50/</guid>
