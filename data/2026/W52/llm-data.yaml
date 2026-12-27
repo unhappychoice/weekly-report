@@ -1,0 +1,216 @@
+title: 1,681 commits across 8 repos in one Christmas week sprint
+subtitle: A relentless holiday push through JPEG validation, PNG memory bounds, Kotlin functional programming, and DOM
+  safety across the full project portfolio.
+overview: >
+  This was not a quiet Christmas week. Between December 21 and 27, I pushed 1,681 commits across eight actively
+  developed repositories, opened 916 pull requests, and merged 698 of them — a volume that defies the usual holiday
+  slowdown. The single busiest day was December 22 with 878 commits, suggesting I hit a full stride mid-week and just
+  kept going. The spread across repos was remarkably even: kotlinz/kotlinz led with 134 PRs, but
+  irasutoya-tools/irasutoya, unhappychoice/cycle-cropper, circleci-tools/CircleCI, and unhappychoice/terminal_image all
+  cleared 100 PRs each.
+
+
+  The dominant technical theme this week was defensive validation and memory safety at format boundaries. In
+  irasutoya-tools/irasutoya I landed a concentrated run of JPEG hardening PRs — rejecting invalid Huffman table
+  selectors, out-of-range sampling factors, disabled restart markers, and malformed quantization tables. In parallel,
+  terminal_image got a matching treatment for PBM/PGM/PPM rasters: truncation detection, whitespace normalization, and
+  bounded memory use before any img2sixel invocation. cycle-cropper tackled DOM integrity — preventing cropper UI roots
+  from being used as preview targets, resolving CORS modes before Cropper.js takes over, and isolating sibling DOM from
+  preview attachments.
+
+
+  On the Kotlin side, kotlinz/kotlinz saw a sustained push on functional programming internals: sharing Chain
+  accumulation across traversals, fixing quadratic copying in foldMap reductions, making nested IO.fx computations
+  stack-safe, and enforcing output monoid requirements for AccumT. The circleci-tools/CircleCI work focused on
+  concurrency correctness — bounding polling workers before admission, releasing async locks before HTTP cancellation,
+  and preventing blocking retries from deadlocking overload delivery. It was one of those weeks where every project got
+  meaningfully harder to break.
+summaries:
+  - type: deep-dive
+    heading: JPEG hardening gauntlet in irasutoya
+    body: "I worked through a systematic series of JPEG validation fixes in irasutoya-tools/irasutoya this week, each
+      targeting a distinct failure mode: restart markers arriving when the DRI interval is zero, Huffman table selectors
+      referencing undefined tables, sampling factors outside the 1–4 range, and quantization table segments with
+      mismatched precision or length. Each fix tracked the relevant parser state (active frame marker, restart interval,
+      defined tables) and added regression fixtures with TurboJPEG disabled to ensure the pure-Ruby path was covered.
+      The cumulative effect is that malformed JPEG downloads now get rejected cleanly at structural validation rather
+      than producing garbage output or crashing downstream decoders."
+    chips:
+      - label: repo
+        value: irasutoya-tools/irasutoya
+        color: default
+      - label: PRs
+        value: 118 PRs
+        color: default
+      - label: focus
+        value: JPEG validation
+        color: default
+      - label: fixes
+        value: 5 JPEG hardening PRs
+        color: red
+  - type: deep-dive
+    heading: PNG and PBM memory bounds in terminal_image
+    body: terminal_image got a parallel defensive push this week, focused on bounding memory before any external process is
+      invoked. I added truncation detection for 8-bit PGM and PPM rasters — checking the last required byte before
+      calling img2sixel — and normalized ASCII PBM rasters to binary PGM to handle whitespace-separated pixels
+      correctly. The PNG side saw scanline budget validation before column map allocation, Adam7 preview memory bounding
+      before raster allocation, and Up-filter byte map elimination for packed PNGs. I also fixed input rewinding before
+      FastImage probes so the caller's file position is preserved through the existing cleanup path.
+    chips:
+      - label: repo
+        value: unhappychoice/terminal_image
+        color: default
+      - label: PRs
+        value: 108 PRs
+        color: default
+      - label: focus
+        value: PNG/PBM memory safety
+        color: default
+      - label: perf wins
+        value: lazy columns, bulk rows
+        color: green
+  - type: deep-dive
+    heading: DOM integrity and CORS correctness in cycle-cropper
+    body: "cycle-cropper saw some of the most structurally interesting fixes this week. I added WeakSet tracking of mounted
+      source images and generated cropper UI roots to prevent preview targets from overlapping active cropper DOM — a
+      subtle bug where a selector could match a node that Cropper.js itself owns. Separately, I fixed CORS mode
+      recalculation for same-size image replacements: Cropper.js was receiving stale crossOrigin attributes when
+      replacement URLs were assigned, so I now resolve URLs against the owner document and recalculate CORS before the
+      clone and preview images are touched. I also fixed nested preview target detection, reporting ancestor-descendant
+      relationships through the existing initialization error path before any DOM modification."
+    chips:
+      - label: repo
+        value: unhappychoice/cycle-cropper
+        color: default
+      - label: PRs
+        value: 113 PRs
+        color: default
+      - label: key fix
+        value: WeakSet DOM tracking
+        color: default
+      - label: CORS fix
+        value: pre-resolve URLs
+        color: red
+  - type: deep-dive
+    heading: Concurrency fixes in circleci-tools/CircleCI
+    body: The CircleCI client library got a focused concurrency correctness pass this week. The most significant change
+      bounded V2 and V3 lookup subscriptions to eight shared workers and 256 pending slots, rejecting excess lookups
+      with RejectedExecutionException before any HTTP request is started — preventing unbounded thread growth under
+      load. I also fixed the async admission lock being held across HTTP cancellation (which could deadlock), released
+      queued V3 poll forwarding tasks on disposal, and prevented blocking retries from deadlocking overload delivery.
+      The Ruff Pylint enforcement additions to Python CI scripts were a nice complement — catching shell invocation
+      issues and error-level lint violations before they reach review.
+    chips:
+      - label: repo
+        value: circleci-tools/CircleCI
+        color: default
+      - label: PRs
+        value: 110 PRs
+        color: default
+      - label: key fix
+        value: bounded poll workers
+        color: red
+      - label: worker cap
+        value: 8 workers / 256 slots
+        color: default
+  - type: activity-pattern
+    heading: 878 commits on a Tuesday, then sustained through Christmas
+    body: "The daily commit distribution tells an interesting story: Monday opened at 324, Tuesday exploded to 878 — nearly
+      double any other day — then settled into a consistent 258–434 range for the rest of the week including Christmas
+      Day itself (434 commits) and Boxing Day (258). There was no real rest day. The Tuesday spike likely reflects a
+      batch of queued factory PRs all landing in sequence, but the sustained output through December 25 and 26 is
+      notable. Total lines added were +48,010 against -11,388 removed, a healthy net-positive ratio suggesting this was
+      mostly feature and hardening work rather than pure refactoring."
+    chips:
+      - label: peak
+        value: Tue 878
+        color: green
+      - label: total commits
+        value: 1,681
+        color: default
+      - label: lines
+        value: +48,010 / -11,388
+        color: default
+      - label: rest days
+        value: none
+        color: red
+  - type: repo-summary
+    heading: Eight repos, all meaningfully active
+    body: "The week touched eight primary repos with triple-digit PR counts across five of them: kotlinz/kotlinz (134),
+      irasutoya-tools/irasutoya (118), unhappychoice/cycle-cropper (113), circleci-tools/CircleCI (110), and
+      unhappychoice/terminal_image (108). cycle-pusher and bitflyer-tools/bitflyer both cleared 99–100 PRs, and
+      color-hash.kt contributed 83. The kotlinz work was the most varied — spanning perf improvements to Chain and Tree
+      traversals, documentation corrections, CI enforcement of ktlint rules, and a Kotest upgrade to 6.3.0. The bitflyer
+      library got a parallel hardening pass on JSON Unicode validation, order book delta handling, and realtime
+      subscription lifecycle correctness."
+    chips:
+      - label: repos active
+        value: 8 primary
+        color: default
+      - label: PRs opened
+        value: "916"
+        color: default
+      - label: PRs merged
+        value: "698"
+        color: green
+      - label: reviews
+        value: "44"
+        color: default
+highlights:
+  - type: pr
+    title: "fix: bound polling workers before delegated request admission"
+    repo: circleci-tools/CircleCI
+    meta: merged Dec 2026 · +195 -31 · 9 files
+    body: This was the most architecturally significant fix of the week — capping V2/V3 lookup subscriptions at eight
+      workers and 256 pending slots prevents unbounded thread growth under API load, and the RejectedExecutionException
+      path ensures callers get a clean failure rather than a silent queue backup.
+    url: https://github.com/circleci-tools/CircleCI/pull/1077
+  - type: pr
+    title: "fix: protect sibling cropper DOM from preview attachments"
+    repo: unhappychoice/cycle-cropper
+    meta: merged Dec 2026 · +108 -5 · 6 files
+    body: Tracking mounted cropper roots in a WeakSet and validating all preview targets before DOM modification closes a
+      subtle class of bugs where a CSS selector could inadvertently match Cropper.js-owned nodes, causing silent
+      corruption of the cropper UI.
+    url: https://github.com/unhappychoice/cycle-cropper/pull/491
+  - type: pr
+    title: "fix: reject JPEG restart markers when restart intervals are disabled"
+    repo: irasutoya-tools/irasutoya
+    meta: merged Dec 2026 · +47 -14 · 5 files
+    body: Tracking the active DRI segment and rejecting restart markers when the interval is zero — including markers split
+      across buffer boundaries — closes a real edge case in malformed JPEG handling that could previously slip through
+      structural validation.
+    url: https://github.com/irasutoya-tools/irasutoya/pull/1304
+  - type: pr
+    title: "fix: resolve replacement URLs before Cropper.js checks CORS"
+    repo: unhappychoice/cycle-cropper
+    meta: merged Dec 2026 · +70 -27 · 4 files
+    body: Resolving image URLs against the owner document before delegating to Cropper.js fixes a CORS mode mismatch that
+      caused cross-origin replacement images to fail silently, with regression coverage for both reactive and imperative
+      replace() paths.
+    url: https://github.com/unhappychoice/cycle-cropper/pull/599
+  - type: pr
+    title: "fix: preserve HTML preformatted blocks in release notes"
+    repo: unhappychoice/color-hash.kt
+    meta: merged Dec 2026 · +44 -15 · 2 files
+    body: Preserving pre blocks verbatim during changelog section boundary detection — including handling attributes,
+      mixed-case tags, and single-line blocks — prevents release note extraction from mangling formatted content that
+      happens to look like a heading.
+    url: https://github.com/unhappychoice/color-hash.kt/pull/661
+ticker:
+  - label: ABSOLUTE CARNAGE
+    text: "@unhappychoice opens 916 PRs in 7 days. Keyboard reportedly on fire."
+  - label: BREAKING NEWS
+    text: "@unhappychoice pushes 878 commits on a Tuesday. Witnesses describe a blur."
+  - label: NO REST
+    text: "@unhappychoice ships 434 commits on Christmas Day. Santa reportedly impressed."
+  - label: JPEG SIEGE
+    text: "@unhappychoice systematically dismantles every malformed JPEG known to science."
+  - label: DOM POLICE
+    text: "@unhappychoice deploys WeakSet to stop CSS selectors from touching Cropper.js DOM."
+  - label: THREAD WARDEN
+    text: "@unhappychoice caps CircleCI poll workers at 8. Unbounded threads flee in terror."
+  - label: SOURCES SAY
+    text: "@unhappychoice added +48,010 lines this week. Coworkers still counting."
+  - label: UNPRECEDENTED
+    text: "@unhappychoice merges 698 PRs across 8 repos during the holidays. Experts baffled."
