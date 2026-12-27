@@ -14,6 +14,24 @@
       <height>630</height>
     </image>
     <item>
+      <title>1,681 commits across 8 repos in one Christmas week sprint</title>
+      <link>https://unhappychoice.github.io/weekly-report/2026/W52/</link>
+      <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W52/</guid>
+      <description>A relentless holiday push through JPEG validation, PNG memory bounds, Kotlin functional programming, and DOM safety across the full project portfolio.
+
+This was not a quiet Christmas week. Between December 21 and 27, I pushed 1,681 commits across eight actively developed repositories, opened 916 pull requests, and merged 698 of them — a volume that defies the usual holiday slowdown. The single busiest day was December 22 with 878 commits, suggesting I hit a full stride mid-week and just kept going. The spread across repos was remarkably even: kotlinz/kotlinz led with 134 PRs, but irasutoya-tools/irasutoya, unhappychoice/cycle-cropper, circleci-tools/CircleCI, and unhappychoice/terminal_image all cleared 100 PRs each.
+
+The dominant technical theme this week was defensive validation and memory safety at format boundaries. In irasutoya-tools/irasutoya I landed a concentrated run of JPEG hardening PRs — rejecting invalid Huffman table selectors, out-of-range sampling factors, disabled restart markers, and malformed quantization tables. In parallel, terminal_image got a matching treatment for PBM/PGM/PPM rasters: truncation detection, whitespace normalization, and bounded memory use before any img2sixel invocation. cycle-cropper tackled DOM integrity — preventing cropper UI roots from being used as preview targets, resolving CORS modes before Cropper.js takes over, and isolating sibling DOM from preview attachments.
+
+On the Kotlin side, kotlinz/kotlinz saw a sustained push on functional programming internals: sharing Chain accumulation across traversals, fixing quadratic copying in foldMap reductions, making nested IO.fx computations stack-safe, and enforcing output monoid requirements for AccumT. The circleci-tools/CircleCI work focused on concurrency correctness — bounding polling workers before admission, releasing async locks before HTTP cancellation, and preventing blocking retries from deadlocking overload delivery. It was one of those weeks where every project got meaningfully harder to break.
+
+
+Commits: 1681, PRs: 916, Reviews: 44</description>
+      <pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate>
+      <enclosure url="https://unhappychoice.github.io/weekly-report/2026/W52/og.png" type="image/png" length="0" />
+      <media:content url="https://unhappychoice.github.io/weekly-report/2026/W52/og.png" medium="image" type="image/png" width="1200" height="630" />
+    </item>
+    <item>
       <title>1,666 commits across 8 repos in a single week: active-committers launches</title>
       <link>https://unhappychoice.github.io/weekly-report/2026/W51/</link>
       <guid isPermaLink="true">https://unhappychoice.github.io/weekly-report/2026/W51/</guid>
